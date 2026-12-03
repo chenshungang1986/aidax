@@ -4954,7 +4954,9 @@ const ENTRY_COURSES = [
   {k:'fc',     n:'AI 财务实战',    s:'从预算到经营分析', d:'财务采购', c:'#f59e0b', ready:false},
   {k:'legal',  n:'AI 法务实战',    s:'从审查到合规管理', d:'法务',     c:'#f97316', ready:false},
   {k:'newbie', n:'AI 通识实战',    s:'从工具到一周工作流', d:'职场新人', c:'#10b981', ready:true},
-  {k:'fde',    n:'FDE 实战',       s:'从进场到交付验收', d:'FDE',      c:'#6366f1', ready:true}
+  {k:'fde',    n:'FDE 实战',       s:'从进场到交付验收', d:'FDE',      c:'#6366f1', ready:true},
+  // v241：企业内部版（企业内训独立课：8 模块 64 单元 549 屏，独立页面 course_fde_internal_deep.html）
+  {k:'fde_internal', n:'FDE 企业内部版', s:'从命题到上线验收', d:'企业内训', c:'#0ea5e9', ready:true, note:'内部场景 · 命题制 · 64 单元'}
 ];
 const ENTRY_ROLE_OF = {newbie:'graduate', fde:'fde'};
 function afSteps(names, cur) {
@@ -5041,9 +5043,9 @@ function renderRoleSelection() {
       <p>登录后只需要做一次选择：测出短板，或直接开始一门课。</p>
       <div class="af-cta">
         <button class="af-big primary" data-action="entryPath" data-id="quiz"><span class="af-ico">🧭</span><b>测一测</b><span>按职业与岗位出题，看清 8 维短板，自动推荐该学的课</span></button>
-        <button class="af-big" data-action="entryPath" data-id="course"><span class="af-ico">📚</span><b>直接上课</b><span>先看 8 门岗位实战课，选课后按行业与岗位适配</span></button>
+        <button class="af-big" data-action="entryPath" data-id="course"><span class="af-ico">📚</span><b>直接上课</b><span>先看 9 门实战课，选课后按行业与岗位适配</span></button>
       </div>
-      <div class="af-note">测评永久免费 · 不需要邀请码 · 8 门课均为 64 单元 / 四步链路</div>
+      <div class="af-note">测评永久免费 · 不需要邀请码 · 已上线课程均为 64 单元 / 四步链路</div>
     </div>`;
   } else if (flow === 'pickJob') {
     html += `<div class="af-panel">${afSteps(['选职业','选岗位','开始测评','看推荐'],0)}
@@ -5123,6 +5125,9 @@ S.entryPickRole = function(i) {
   try { S.startQuiz(); } catch(e) { console.error('entryPickRole', e); }
 };
 S.entryPickCourse = function(k) {
+  // v241：企业内训独立课 —— 不走「选行业/岗位 → 主站课程视图」这条路，
+  // 它是一整门独立深版课（8 模块 64 单元），直接开门控过的独立页面。
+  if (k === 'fde_internal') { S.fdeInternalPeek(); return; }
   // v234：未交付课程置灰拦截——即使误触也不进选场景流程
   var picked = null;
   for (var i = 0; i < ENTRY_COURSES.length; i++) {
@@ -11588,6 +11593,13 @@ S.enterFdeLane = function() {
 S.fdePeek = function() {
   if (!S.canOpenCourse()) return;   // v216 课程闸门
   window.open('course_fde_deep.html', '_blank', 'noopener');
+};
+// v241：FDE 企业内部版 —— 企业内训独立课（8 模块 64 单元 549 屏）。
+// 与 fdePeek 一样先过 canOpenCourse()，再开独立页面；
+// ⚠️新增任何进入课程的入口都必须过门控（v238 教训：renderCourseDetail 无二次校验）。
+S.fdeInternalPeek = function() {
+  if (!S.canOpenCourse()) return;
+  window.open('course_fde_internal_deep.html', '_blank', 'noopener');
 };
 S.selectIndustry = function(id) {
   // v140：若当前岗位只属于特定场景（应届生 → 新人小白），点其他场景＝以本次点击为准，
