@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车间 AI 能力测评 · 制造全职能</title>
+<style>
+:root{--blue:#1668dc;--blue2:#0b4fa8;--ink:#12253f;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--card:#fff;--ok:#0f9d58;--warn:#e8871a;--bad:#d93025}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo i{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7aec,#0b4fa8);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.link{color:var(--blue);font-size:13px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 6px 24px rgba(20,50,90,.05)}
+h1{margin:0 0 8px;font-size:26px;line-height:1.35}
+h2{margin:0 0 14px;font-size:19px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field input,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;color:var(--ink)}
+.depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 20px}
+.dept{border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;cursor:pointer;background:#fff;transition:.15s}
+.dept:hover{border-color:#9dc3f5}
+.dept.on{border-color:var(--blue);background:#eef5ff}
+.dept b{display:block;font-size:14px}
+.dept span{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:9px;padding:12px 26px;font-size:14px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn:disabled{background:#b6c6da;cursor:default}
+.btn.ghost{background:#eef4fc;color:var(--blue2)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.tip{font-size:12.5px;color:var(--muted);margin-top:16px}
+.bar{height:7px;background:#e8eef6;border-radius:4px;overflow:hidden;margin:12px 0 20px}
+.bar i{display:block;height:100%;background:var(--blue);transition:.2s}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:20px;background:#eef4fc;color:var(--blue2)}
+.qstem{font-size:17px;font-weight:600;line-height:1.6;margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:#9dc3f5;background:#fafcff}
+.opt.on{border-color:var(--blue);background:#eef5ff}
+.opt em{font-style:normal;font-weight:700;color:var(--blue2);width:20px;flex:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:20px 18px}h1{font-size:22px}}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-size:19px;font-weight:800}
+.lv.l1{background:#e8871a}.lv.l2{background:#3b82f6}.lv.l3{background:#0f9d58}
+.res-head{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.res-title{flex:1}
+.res-title h2{margin:0 0 4px}
+.res-title p{margin:0;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+.p3{background:#e6f7ed;color:#0a7a43}.p2{background:#eaf2ff;color:#1a5fb4}.p1{background:#fff2e2;color:#a35d0a}
+.note{background:#fff8ec;border:1px solid #ffe0b2;border-radius:9px;padding:11px 14px;font-size:12.5px;color:#8a5b12;margin-top:16px}
+.radar{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.course li{margin-bottom:7px;font-size:13.5px}
+.hide{display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><i>A</i><span>车间 AI 能力测评</span></div>
+    <a class="link" href="./admin.html">管理员入口 →</a>
+  </div>
+
+  <!-- ① 登记 -->
+  <div class="card" id="vReg">
+    <h1>AI 能力测评 · 制造全职能</h1>
+    <p class="sub">约 12 分钟 · 30 道题 · 覆盖 6 项能力。测评免费，结果即时生成，用于匹配你的培训课程。</p>
+    <div class="field"><label>选择你所在的职能</label>
+      <div class="depts" id="depts"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>姓名 *</label><input id="name" maxlength="30" placeholder="请输入姓名"></div>
+      <div class="field"><label>工号 / 员工编号（选填）</label><input id="eno" maxlength="40" placeholder="便于管理员核对"></div>
+    </div>
+    <button class="btn" id="start">开始测评</button>
+    <p class="tip">答案不存在对错羞耻：请根据真实工作做法选择，测评按最低能力项定级，虚报会在结果里暴露短板。</p>
+  </div>
+
+  <!-- ② 答题 -->
+  <div class="card hide" id="vQuiz">
+    <h2 id="qTitle">第 1 / 30 题</h2>
+    <div class="bar"><i id="qBar" style="width:3%"></i></div>
+    <div class="qmeta" id="qMeta"></div>
+    <p class="qstem" id="qStem"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="nav">
+      <button class="btn ghost sm" id="prev">← 上一题</button>
+      <span style="font-size:12.5px;color:var(--muted)" id="qHint"></span>
+      <button class="btn sm" id="next">下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ③ 结果 -->
+  <div class="card hide" id="vResult">
+    <div class="res-head">
+      <div class="lv" id="rLv">2</div>
+      <div class="res-title"><h2 id="rTitle">你的 AI 能力：L2 应用</h2><p id="rSub"></p></div>
+      <button class="btn ghost sm" id="again">重新测评</button>
+    </div>
+    <div class="grid2">
+      <div>
+        <h2 style="font-size:15px">六项能力</h2>
+        <div id="rCaps"></div>
+      </div>
+      <div>
+        <h2 style="font-size:15px">能力雷达</h2>
+        <svg class="radar" id="rRadar" viewBox="0 0 360 300"></svg>
+      </div>
+    </div>
+    <h2 style="font-size:15px;margin-top:20px">子标签明细</h2>
+    <table><thead><tr><th>能力</th><th>子标签</th><th>题数</th><th>判定</th></tr></thead><tbody id="rTags"></tbody></table>
+    <h2 style="font-size:15px;margin-top:20px">推荐课程</h2>
+    <ul class="course" id="rCourses"></ul>
+    <div class="note" id="rNote"></div>
+  </div>
+</div>
+
+<script src="./bbt-bank.js"></script>
+<script>
+(function(){
+'use strict';
+var BANK = window.BBT_BANK;
+if(!BANK){document.body.innerHTML='<div class="wrap"><div class="card"><h2>题库未加载</h2><p>请确认 bbt-bank.js 与本页面在同一目录。</p></div></div>';return;}
+
+var DEPTS=[
+ {key:'gen', name:'通用制造', desc:'不分部门，通用制造语境'},
+ {key:'prod',name:'生产运营',desc:'产线、班组、现场管理'},
+ {key:'qm',  name:'质量管理',desc:'IQC/IPQC/OQC、SPC、8D'},
+ {key:'em',  name:'设备维护',desc:'点检、TPM、备件、停机'},
+ {key:'pl',  name:'生产物流',desc:'线边库、看板、配送、发运'}
+];
+var CAPS=BANK.meta.caps, LEVEL_TAGS=BANK.meta.level_tags;
+var SUPABASE_URL='https://nyqiwjwzbpnepamldqto.supabase.co';
+var SUPABASE_KEY='sb_publishable_rnBBDPdiDI5vnc9IEaTP6g_1ZyxJjHI';
+var LVNAME={0:'L0 未达标',1:'L1 了解',2:'L2 应用',3:'L3 熟练'};
+
+function $(id){return document.getElementById(id);}
+function show(id){['vReg','vQuiz','vResult'].forEach(function(v){$(v).classList.toggle('hide',v!==id);});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function seedRand(seed){var s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+
+function renderDepts(){
+  $('depts').innerHTML=DEPTS.map(function(d,i){
+    return '<div class="dept'+(i===0?' on':'')+'" data-k="'+d.key+'"><b>'+d.name+'</b><span>'+d.desc+'</span></div>';
+  }).join('');
+  Array.prototype.forEach.call($('depts').children,function(el){
+    el.onclick=function(){Array.prototype.forEach.call($('depts').children,function(x){x.classList.remove('on');});el.classList.add('on');};
+  });
+}
+function chosenDept(){var el=$('depts').querySelector('.on');return el?el.dataset.k:'gen';}
+
+/* 组卷：通用 12（每能力 2）+ 部门 18（每能力 3），槽位 1/2/3 均衡，覆盖子标签 */
+function makePaper(deptKey, seed){
+  var rnd=seedRand(seed), qs=[];
+  var gen=BANK.questions.filter(function(q){return q.bank==='gen';});
+  var dep=BANK.questions.filter(function(q){return deptKey==='gen'?false:q.bank===deptKey;});
+  function pick(pool, cap, n){
+    var c=pool.filter(function(q){return q.cap===cap && !q.ref_only;});
+    var bySlot={1:[],2:[],3:[]};
+    c.forEach(function(q){bySlot[q.slot].push(q);});
+    var out=[], slots=[1,2,3,1,2,3];
+    for(var i=0;i<n;i++){
+      var s=slots[i%slots.length], arr=bySlot[s];
+      if(!arr.length) arr=c;
+      if(!arr.length) break;
+      var idx=Math.floor(rnd()*arr.length), q=arr.splice(idx,1)[0];
+      out.push(q);
+    }
+    return out;
+  }
+  Object.keys(CAPS).forEach(function(cap){
+    qs=qs.concat(pick(gen,cap,2));
+    if(deptKey!=='gen') qs=qs.concat(pick(dep,cap,3));
+    else qs=qs.concat(pick(gen,cap,3));
+  });
+  // Fisher-Yates
+  for(var i=qs.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=qs[i];qs[i]=qs[j];qs[j]=t;}
+  return qs;
+}
+
+var S={dept:'gen', name:'', eno:'', paper:[], idx:0, answers:{}, started:0};
+
+function start(){
+  var name=$('name').value.trim();
+  if(!name){alert('请填写姓名');return;}
+  S.dept=chosenDept();S.name=name;S.eno=$('eno').value.trim();
+  S.paper=makePaper(S.dept, name+'|'+S.eno+'|'+S.dept+'|'+Date.now());
+  S.idx=0;S.answers={};S.started=Date.now();
+  renderQ();show('vQuiz');scrollTo(0,0);
+}
+function renderQ(){
+  var q=S.paper[S.idx], total=S.paper.length;
+  $('qTitle').textContent='第 '+(S.idx+1)+' / '+total+' 题';
+  $('qBar').style.width=((S.idx+1)/total*100)+'%';
+  $('qMeta').innerHTML='<span class="tag">'+CAPS[q.cap]+'</span><span class="tag">'+esc(q.tag)+'</span><span class="tag">'+({1:'L1 了解',2:'L2 应用',3:'L3 熟练'}[q.slot])+'</span>';
+  $('qStem').textContent=q.stem;
+  $('qOpts').innerHTML=q.opts.map(function(o,i){
+    return '<div class="opt'+(S.answers[q.id]===i?' on':'')+'" data-i="'+i+'"><em>'+'ABCD'[i]+'</em><span>'+esc(o.t)+'</span></div>';
+  }).join('');
+  Array.prototype.forEach.call($('qOpts').children,function(el){
+    el.onclick=function(){S.answers[q.id]=+el.dataset.i;renderQ();};
+  });
+  $('prev').disabled=S.idx===0;
+  $('next').textContent=S.idx===total-1?'提交并查看结果 →':'下一题 →';
+  $('qHint').textContent=S.idx===total-1?'请确认已完成全部题目':'选择后自动记录，可返回修改';
+}
+function next(){
+  if(S.answers[S.paper[S.idx].id]===undefined){alert('请先选择一项');return;}
+  if(S.idx<S.paper.length-1){S.idx++;renderQ();scrollTo(0,0);}
+  else submit();
+}
+
+/* 判分：单题三态（P≥3 / M=2 / F<2）→ 子标签级 → 能力取最低 → 综合取六项最低 */
+function score(){
+  var byCap={}, byTag={}, fast=0;
+  Object.keys(CAPS).forEach(function(c){byCap[c]={};});
+  S.paper.forEach(function(q,i){
+    var ai=S.answers[q.id];
+    if(ai===undefined) return;
+    var sc=q.opts[ai].s, st=sc>=3?'P':(sc===2?'M':'F');
+    (byTag[q.tag]=byTag[q.tag]||[]).push(sc);
+    (byCap[q.cap][q.tag]=byCap[q.cap][q.tag]||[]).push(sc);
+    byCap[q.cap]._all=(byCap[q.cap]._all||[]).concat(sc);
+  });
+  function tagLevel(arr){
+    if(!arr||!arr.length) return null;
+    var f=arr.filter(function(x){return x<2;}).length;
+    var p=arr.filter(function(x){return x>=3;}).length;
+    if(f) return 1;
+    if(p===arr.length) return 3;
+    return 2;
+  }
+  var caps={}, tags=[];
+  Object.keys(CAPS).forEach(function(cap){
+    var levels=[];
+    LEVEL_TAGS[cap].forEach(function(tag){
+      var arr=byCap[cap][tag], lv=tagLevel(arr);
+      tags.push({cap:cap,tag:tag,n:arr?arr.length:0,level:lv,ref:false});
+      if(lv!==null) levels.push(lv);
+    });
+    // C5-4 外部影响：仅参考分，不进 min
+    var ext=byCap[cap]['外部影响'];
+    if(ext) tags.push({cap:cap,tag:'外部影响',n:ext.length,level:tagLevel(ext),ref:true});
+    caps[cap]=levels.length?Math.min.apply(null,levels):0;
+  });
+  var composite=Math.min.apply(null,Object.keys(caps).map(function(c){return caps[c];}));
+  // C6 红线：≥2 题 0 分 → 综合封顶 L1
+  var c6zero=(byCap.C6._all||[]).filter(function(x){return x===0;}).length;
+  if(c6zero>=2) composite=Math.min(composite,1);
+  return {caps:caps,composite:composite,tags:tags,byCap:byCap};
+}
+
+function submit(){
+  var btn=$('next');btn.disabled=true;btn.innerHTML='<span class="spin"></span>提交中…';
+  var r=score(), dur=Math.round((Date.now()-S.started)/1000);
+  var answers=S.paper.map(function(q){return {id:q.id,cap:q.cap,tag:q.tag,slot:q.slot,s:q.opts[S.answers[q.id]].s};});
+  // PostgREST 调 RPC 时参数名须与函数签名去掉 p_ 前缀后一致
+  var payload={p_member_name:S.name,p_employee_no:S.eno,p_dept:DEPTS.filter(function(d){return d.key===S.dept;})[0].name,
+    p_dept_key:S.dept,p_answers:answers,p_result:{caps:r.caps,composite:r.composite,tags:r.tags},
+    p_composite:r.composite,p_duration:dur,p_client:'bbt-web'};
+  rpc('bbt_submit',payload).then(function(j){
+    btn.disabled=false;btn.textContent='提交并查看结果 →';
+    if(!j||!j.ok){alert('提交失败：'+((j&&j.msg)||'网络异常')+'。结果仍可查看，请截图留存。');}
+    renderResult(r,dur);show('vResult');scrollTo(0,0);
+  }).catch(function(e){
+    btn.disabled=false;btn.textContent='提交并查看结果 →';
+    alert('网络异常，结果未上传。请截图留存。');
+    renderResult(r,dur);show('vResult');scrollTo(0,0);
+  });
+}
+function rpc(name,body){
+  return fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{
+    'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY
+  },body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
+
+function renderResult(r,dur){
+  var c=r.composite;
+  $('rLv').textContent=c;$('rLv').className='lv l'+c;
+  $('rTitle').textContent='你的 AI 能力：'+LVNAME[c];
+  $('rSub').textContent=S.name+' · '+(DEPTS.filter(function(d){return d.key===S.dept;})[0].name)+' · 用时 '+Math.floor(dur/60)+' 分 '+(dur%60)+' 秒';
+  $('rCaps').innerHTML=Object.keys(CAPS).map(function(k){
+    var lv=r.caps[k];
+    return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)">'
+      +'<span class="pill p'+lv+'">L'+lv+'</span><span style="flex:1">'+CAPS[k]+'</span>'
+      +'<span style="font-size:12px;color:var(--muted)">'+LVNAME[lv]+'</span></div>';
+  }).join('');
+  $('rTags').innerHTML=r.tags.map(function(t){
+    var lv=t.level===null?'—':'L'+t.level;
+    return '<tr><td>'+CAPS[t.cap]+'</td><td>'+esc(t.tag)+(t.ref?' <span style="color:#a35d0a;font-size:11px">（仅参考）</span>':'')+'</td><td>'+t.n+'</td><td>'+lv+'</td></tr>';
+  }).join('');
+  var weak=Object.keys(r.caps).filter(function(k){return r.caps[k]<=2;});
+  var courses=weak.length?weak.map(function(k){
+    return '<li><b>'+CAPS[k]+'</b>（L'+r.caps[k]+'）→ 建议：'+courseFor(k,r.caps[k])+'</li>';
+  }).join(''):'<li>六项能力均达到 L3，建议进入实战陪练与 L4 答辩准备。</li>';
+  $('rCourses').innerHTML=courses;
+  var minTag=r.tags.filter(function(t){return !t.ref&&t.level===1;}).map(function(t){return t.tag;});
+  $('rNote').innerHTML='<b>口径说明：</b>综合级按六项能力最低值确定，不取平均。'
+    +(minTag.length?'本次短板集中在：'+esc(minTag.slice(0,5).join('、'))+'。':'')+
+    '「外部影响」因一线岗位缺少对外场景，仅作参考分，不参与定级。'
+    +(c<=1?' 若 C6 安全治理出现 2 题及以上 0 分，综合级封顶 L1，须先完成安全红线学习。':'');
+  drawRadar(r.caps);
+}
+function courseFor(cap,lv){
+  var M={
+   C1:['业务理解与现场价值：先做低风险、可复核的场景','从停机/缺料损失入手的价值量化','现场判断与优先级排序'],
+   C2:['生产技术与 AI 应用：工具选择与数据口径','多数据源对齐与指令工程','异常识别与人机边界'],
+   C3:['数据分析与判断：回原始记录核验','失效识别与口径漂移','适用边界与例外管理'],
+   C4:['流程优化与自动化：流程卡点测量','方案设计与异常退回规则','规范建设与落地稽核'],
+   C5:['跨部门协作：复盘文档与表达','带人陪跑与判据传递','采纳推动与标准化'],
+   C6:['安全治理：红线与合规','权限分层与人工接管','风险框架与闭环台账']
+  };
+  return (M[cap]||[]).slice(0,lv===1?3:2).join('；');
+}
+function drawRadar(caps){
+  var keys=Object.keys(caps),cx=180,cy=145,R=105,n=6;
+  function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n,r=R*v/3;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  var s='';
+  [1,2,3].forEach(function(v){
+    var p=keys.map(function(_,i){return pt(i,v).map(function(x){return x.toFixed(1);}).join(',');}).join(' ');
+    s+='<polygon points="'+p+'" fill="none" stroke="#dbe4f0" stroke-width="1"/>';
+  });
+  keys.forEach(function(_,i){var p=pt(i,3);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e6edf6"/>';});
+  var pp=keys.map(function(k,i){return pt(i,caps[k]).map(function(x){return x.toFixed(1);}).join(',');}).join(' ');
+  s+='<polygon points="'+pp+'" fill="rgba(22,104,220,.18)" stroke="#1668dc" stroke-width="2"/>';
+  keys.forEach(function(k,i){var p=pt(i,caps[k]),q=pt(i,3.35);
+    s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#1668dc"/>';
+    s+='<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#475569">C'+(i+1)+'</text>';});
+  $('rRadar').innerHTML=s;
+}
+
+renderDepts();
+$('start').onclick=start;
+$('next').onclick=next;
+$('prev').onclick=function(){if(S.idx>0){S.idx--;renderQ();scrollTo(0,0);}};
+$('again').onclick=function(){show('vReg');scrollTo(0,0);};
+})();
+</script>
+</body>
+</html>
