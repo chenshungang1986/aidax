@@ -1,3 +1,6 @@
+/* v243（2026-12-09）：配音缓冲改为右上角小角标（不再居中盖住画面），去掉「已等 N 秒」；
+   6 秒无推进自动换 CDN / 站内线路，仍不行退本机语音；预取限制在前 6 段。 */
+
 /* v217（2026-11-25）：新增「主讲老师介绍」首模块（形象照 + 配音自我介绍）。
 
 /* v215（2026-11-25）：全 65 单元开场语/结束语；剩余章节 + 首末屏共 577 段配音（陈婉君老师 -30% / 48kbps）；
@@ -613,9 +616,12 @@ function prefetchAud(u){
 function prefetchUnit(list){
   const q=(list||[]).slice();
   let run=0;
-  /* 并发 2：单条链路串行下 20 段赶不上播放；两条既不抢干带宽，又留出提前量 */
+  /* 省流量模式只拉 1 路；普通网络 3 路，够在切段前把后面几段备好，
+     又不至于十几段一起抢带宽把当前段拖住。 */
+  let max=3;
+  try{ if(navigator.connection && navigator.connection.saveData) max=1; }catch(e){}
   function pump(){
-    while(run<2 && q.length){
+    while(run<max && q.length){
       const one=q.shift(); run++;
       prefetchAud(one).then(function(){ run--; pump(); });
     }
@@ -708,7 +714,7 @@ function renderCheckpoint(){
       +'<div class="card"><h3>\uD83C\uDFAC 视频讲解<span class="h3lnk" onclick="openSparChat(\''+uid+'\')">边看边问 ›</span></h3>'
       +'<div class="vwrap" id="p-wrap">'
       +'<div class="vp"><div class="stage" id="p-stage"></div><div class="dots" id="p-dots"></div>'
-      +'<div class="pbuf" id="p-buf"><i></i><span id="p-buft">正在加载配音…</span></div>'
+      +'<div class="pbuf" id="p-buf"><i></i><span id="p-buft">音频加载中</span></div>'
       +'<div class="cap" id="p-sub">点击播放，字幕与人声同步</div></div>'
       +'<div class="vbar"><button class="play" id="p-play">\u25B6 播放</button>'
       +'<div class="seek" id="p-seek"><div class="fill"></div><div class="knob"></div></div>'
@@ -1084,35 +1090,66 @@ function makePlayer(uid, slides, aud){
   const stage=gid('p-stage'), subEl=gid('p-sub'), dots=gid('p-dots'), seek=gid('p-seek'),
         timeEl=gid('p-time'), playBtn=gid('p-play'), wrap=gid('p-wrap'),
         rateBtn=gid('p-rate'), fsBtn=gid('p-fs'), bufEl=gid('p-buf'), bufTxt=gid('p-buft');
-  /* 进单元就把前四段拉下来：等点了播放才下载，第一声就要等，观感像「点了没反应」 */
-  try{ if(aud&&aud.length) prefetchUnit(aud.slice(0,4)); }catch(e){}
-  /* 缓冲反馈：慢网下首声要等几秒，必须让人看见「在动」，否则会被当成点了没反应 */
-  let bufT0=0, bufTimer=null;
+  /* 只备前 6 段：首屏不等下载，但切段前大概率已经落地；不把整节一口气拉完 */
+  try{ if(aud&&aud.length) prefetchUnit(aud.slice(0,6)); }catch(e){}
+  /* 缓冲反馈延后 250ms 再显示，快网下不会闪一下；慢网下只在右上角出小角标 */
+  let bufT0=0, bufTimer=null, bufDelay=null;
   function bufOn(txt){
     if(!bufEl) return;
     if(!bufT0) bufT0=performance.now();
-    if(bufTxt) bufTxt.textContent=txt||'正在加载配音…';
+    if(bufTxt) bufTxt.textContent=txt||'音频加载中';
     bufEl.classList.add('on');
   }
   function bufOff(){
-    bufT0=0; clearInterval(bufTimer); bufTimer=null;
+    bufT0=0; clearInterval(bufTimer); bufTimer=null; clearTimeout(bufDelay); bufDelay=null;
     if(bufEl) bufEl.classList.remove('on');
   }
-  /* 有 duration 时按已缓冲字节占比报进度；没有就只报秒数，别编百分比 */
   function bufHint(){
     if(!audio) return;
-    if(!bufT0) bufT0=performance.now();   /* 别在算完 t 之后再设，否则第一次会报成「已等页面载入时长」 */
-    const b=(audio.buffered&&audio.buffered.length)? audio.buffered.end(audio.buffered.length-1) : 0;
-    const d=audio.duration||0;
-    const t=((performance.now()-bufT0)/1000).toFixed(0);
-    if(d>0&&b>0) bufOn('正在缓冲 '+Math.min(99,Math.round(b/d*100))+'% · 已等 '+t+' 秒');
-    else bufOn('正在加载配音… 已等 '+t+' 秒');
+    if(!bufT0) bufT0=performance.now();
+    /* 不再报「已等 N 秒」/百分比：数字只会让人盯着转圈，信息量却为零 */
+    bufOn('音频缓冲中');
   }
-  function bufWatch(on){
+  function bufWatch(on, instant){
+    clearTimeout(bufDelay); bufDelay=null;
     clearInterval(bufTimer); bufTimer=null;
     if(!on){ bufOff(); return; }
-    bufHint();
-    bufTimer=setInterval(bufHint, 400);
+    const show=function(){ bufHint(); bufTimer=setInterval(bufHint, 600); };
+    if(instant) show(); else bufDelay=setTimeout(show, 250);
+  }
+  /* 卡顿看门狗：6 秒没有推进就自动换线路，再不行退本机语音，绝不让角标无限挂着 */
+  let stallTimer=null, stallT0=0, stallBase=0;
+  function clearStall(){ clearTimeout(stallTimer); stallTimer=null; }
+  function armStall(){
+    clearStall();
+    if(mode!=='audio'||!audio||!playing) return;
+    stallT0=performance.now(); stallBase=audio.currentTime||0;
+    stallTimer=setTimeout(onStall, 6000);
+  }
+  function onStall(){
+    if(!playing||mode!=='audio'||audioIdx!==cur||!audio) return;
+    if((audio.currentTime||0)-stallBase>0.15){ armStall(); return; }
+    const full=audio.dataset.full||'';
+    const alt=audAlt(audio.currentSrc||audio.src||full);
+    if(alt && !audio.dataset.salt){
+      audio.dataset.salt='1';
+      audio.src=alt;
+      bufOn('网络较慢，正在切换线路…');
+      try{ const p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+      armStall(); return;
+    }
+    const loc=localOf(full);
+    if(loc && !audio.dataset.sfb && audio.dataset.fb!==loc){
+      audio.dataset.sfb='1';
+      audio.src=loc;
+      bufOn('网络较慢，正在切换备用线路…');
+      try{ const p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+      armStall(); return;
+    }
+    bufWatch(false); clearStall();
+    audioFail('网络较慢，已切换本机语音播报（音色会略有不同）');
+    try{ audio.pause(); }catch(e){}
+    try{ ttsSlide(cur, posOf[cur]||0); }catch(e){ clockSlide(cur); }
   }
   let cur=0, playing=false, mode=null, rate=RATE_DEF, dragging=false;
   /* CDN 看门狗：jsDelivr 在部分地区会被拖住（不报错、就是不动）。
@@ -1308,9 +1345,9 @@ function makePlayer(uid, slides, aud){
     const m=String(u).match(/(audio\/[\w\-\/\.]+\.(?:m4a|mp3|wav|ogg))/i);
     return m? m[1] : '';
   }
-  function audioFail(){
+  function audioFail(msg){
     const n=gid('p-note');
-    if(n){ n.textContent='\u26a0 配音加载失败，已改用本机语音代读（音色会明显不同）';
+    if(n){ n.textContent=msg || '\u26a0 配音加载失败，已改用本机语音代读（音色会明显不同）';
            n.style.color='#b45309'; n.style.fontWeight='800'; }
   }
   function ensureAudio(){
@@ -1325,21 +1362,23 @@ function makePlayer(uid, slides, aud){
         if(playing && audioIdx===cur){ const p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
       }
       updateSeek();
-      if(playing && audioIdx===cur && audio.readyState<3) { bufOn('正在缓冲…'); bufWatch(true); }
+      if(playing && mode==='audio' && audioIdx===cur && audio.readyState<2) { bufOn('音频缓冲中'); bufWatch(true); }
     };
-    /* 缓冲态：点播放后没出声的那几秒，用遮罩+百分比告诉用户「不是坏了」 */
+    /* 等待数据：只换按钮文字 + 右上角小角标，画面和字幕始终可见 */
     audio.onwaiting=function(){
       if(!playing||mode!=='audio'||audioIdx!==cur) return;
       playBtn&&(playBtn.innerHTML='\u23F3 缓冲中');
       bufWatch(true);
+      armStall();
     };
     audio.onplaying=function(){
+      clearStall();
       bufWatch(false);
       if(playing&&mode==='audio'&&audioIdx===cur&&playBtn) playBtn.innerHTML='\u23F8 暂停';
-      /* 真出声音了，再从容预取后面没播的段，别跟第一段抢带宽 */
-      if(mode==='audio'&&aud&&aud.length) prefetchUnit(aud.slice(cur+1));
+      /* 真出声后再补后面 5 段，别把整节都拉下来，也别跟当前段抢带宽 */
+      if(mode==='audio'&&aud&&aud.length) prefetchUnit(aud.slice(cur+1, cur+6));
     };
-    audio.oncanplay=function(){ if(playing&&mode==='audio'&&audioIdx===cur) bufWatch(false); };
+    audio.oncanplay=function(){ if(playing&&mode==='audio'&&audioIdx===cur) { clearStall(); bufWatch(false); } };
     audio.onprogress=function(){ if(bufT0) bufHint(); };
     audio.ontimeupdate=function(){
       if(mode!=='audio'||audioIdx!==cur) return;
@@ -1365,41 +1404,48 @@ function makePlayer(uid, slides, aud){
           audio.src=alt;
           bufOn('正在切换线路…');
           try{ const pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
-          return;
+          armStall(); return;
         }
       }
       const loc=localOf(full0);
       if(loc && audio.dataset.fb!==loc){
-        /* CDN 拉不动 → 换站内相对路径再试一次。慢总比没声音好，缓冲提示会一直挂着 */
+        /* CDN 拉不动 → 换站内相对路径再试一次 */
         audio.dataset.fb=loc;
         audio.src=loc;
-        bufOn('线路不稳，正在换备用地址…');
+        bufOn('正在切换备用线路…');
         try{ const pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
-        return;
+        armStall(); return;
       }
-      bufWatch(false);
+      bufWatch(false); clearStall();
       audioFail();
-      if(playing) ttsSlide(cur);
+      if(playing) ttsSlide(cur, posOf[cur]||0);
     };
     return audio;
   }
 
   /* 完全无语音环境：按估算时长滚筒式推进，保证画面一定会走 */
-  function clockSlide(i){
-    mode='tts'; ttsStart=performance.now();
-    setCaption(i,0); updateSeek();
+  function clockSlide(i, off){
+    off=Math.max(0,Number(off)||0);
+    mode='tts'; ttsStart=performance.now()-off*1000;
+    bufWatch(false); clearStall();
+    if(playing&&playBtn) playBtn.innerHTML='\u23F8 暂停';
+    setCaption(i, off/(dur[i]||1)); updateSeek();
     clearInterval(ttsTimer); ttsTimer=setInterval(updateSeek,200);
     clearInterval(ttsPulse); ttsPulse=setInterval(function(){ maybePulse(i,(performance.now()-ttsStart)/1000/(dur[i]||1)); },150);
     clearTimeout(ttsGuard);
-    ttsGuard=setTimeout(function(){ if(playing&&mode==='tts'&&cur===i) advance(); }, Math.round((dur[i]+1)*1000));
+    ttsGuard=setTimeout(function(){ if(playing&&mode==='tts'&&cur===i) advance(); },
+                        Math.max(1200, Math.round((dur[i]-off+1)*1000)));
   }
-  function ttsSlide(i){
+  function ttsSlide(i, off){
+    off=Math.max(0,Number(off)||0);
     var sup=true;
     try{ sup=!!(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'); }catch(e){ sup=false; }
-    if(!sup){ clockSlide(i); return; }
+    if(!sup){ clockSlide(i, off); return; }
     var u2;
-    try{ u2=new SpeechSynthesisUtterance(sub(slides[i].n)); }catch(e){ clockSlide(i); return; }
-    mode='tts'; ttsStart=performance.now();
+    try{ u2=new SpeechSynthesisUtterance(sub(slides[i].n)); }catch(e){ clockSlide(i, off); return; }
+    mode='tts'; ttsStart=performance.now()-off*1000;
+    bufWatch(false); clearStall();
+    if(playing&&playBtn) playBtn.innerHTML='\u23F8 暂停';
     u2.lang='zh-CN'; u2.rate=Math.max(0.5, Math.min(2, rate));
     u2.onboundary=function(e){
       const n=sub(slides[i].n), before=n.slice(0,e.charIndex);
@@ -1407,8 +1453,8 @@ function makePlayer(uid, slides, aud){
       setCaption(i,f); maybePulse(i,f); updateSeek();
     };
     u2.onend=function(){ if(playing) advance(); };
-    try{ speechSynthesis.cancel(); speechSynthesis.speak(u2); }catch(e){ clockSlide(i); return; }
-    setCaption(i,0); updateSeek();
+    try{ speechSynthesis.cancel(); speechSynthesis.speak(u2); }catch(e){ clockSlide(i, off); return; }
+    setCaption(i, off/(dur[i]||1)); updateSeek();
     clearInterval(ttsTimer); ttsTimer=setInterval(updateSeek,200);
     clearInterval(ttsPulse); ttsPulse=setInterval(function(){ maybePulse(i,(performance.now()-ttsStart)/1000/(dur[i]||1)); },150);
     /* 语音静默失败兜底：到估算时长还没在播报，就自动翻页，避免永久卡住 */
@@ -1417,7 +1463,7 @@ function makePlayer(uid, slides, aud){
       if(!playing||mode!=='tts'||cur!==i) return;
       let sp=false; try{ sp=!!(speechSynthesis.speaking||speechSynthesis.pending); }catch(e){}
       if(!sp) advance();
-    }, Math.round((dur[i]+1.5)*1000));
+    }, Math.max(1200, Math.round((dur[i]-off+1.5)*1000)));
   }
 
   /* ===================== v161 吉利式 PPT 版式 =====================
@@ -1613,12 +1659,19 @@ function makePlayer(uid, slides, aud){
   function playSlide(i, autoplay){
     cur=i; if(posOf[i]===undefined) posOf[i]=0;
     render(); resetHl(i); pulsedIdx=-1;
-    clearInterval(ttsTimer); clearInterval(ttsPulse); clearTimeout(ttsGuard);
+    clearInterval(ttsTimer); clearInterval(ttsPulse); clearTimeout(ttsGuard); clearStall();
     const off=posOf[i]||0;
     if(aud&&aud[i]){
       mode='audio';
       const a=ensureAudio();
-      if(audioIdx!==i){ audioIdx=i; pendingAt=off; a.dataset.full=audUrl(aud[i]); a.dataset.fb=''; a.dataset.alt='0'; a.src=audUrl(aud[i]); prefetchUnit(aud.slice(i+1)); armCdnWatch(a); }
+      if(audioIdx!==i){
+        audioIdx=i; pendingAt=off;
+        a.dataset.full=audUrl(aud[i]); a.dataset.fb=''; a.dataset.alt='0';
+        a.dataset.salt=''; a.dataset.sfb='';
+        a.src=audUrl(aud[i]);
+        prefetchUnit(aud.slice(i+1, i+6)); armCdnWatch(a);
+        if(autoplay) armStall();
+      }
       else if(off>0.03){
         if(a.readyState>=1){ try{ a.currentTime=off; }catch(e){} pendingAt=null; }
         else pendingAt=off;
@@ -1628,7 +1681,7 @@ function makePlayer(uid, slides, aud){
       if(autoplay){
         const p=a.play();
         if(p&&p.catch) p.catch(function(){
-          if(mode==='audio'&&audioIdx===i&&playing&&!(a.duration>0)){ audioFail(); ttsSlide(i); }
+          if(mode==='audio'&&audioIdx===i&&playing&&!(a.duration>0)){ audioFail(); ttsSlide(i, off); }
         });
       }
     }else{ mode='tts'; ttsSlide(i); }
@@ -1640,7 +1693,7 @@ function makePlayer(uid, slides, aud){
   }
   function stop(){
     playing=false;
-    bufWatch(false);
+    bufWatch(false); clearStall();
     if(audio){ try{ posOf[cur]=audio.currentTime||posOf[cur]||0; audio.pause(); }catch(e){} }
     try{ speechSynthesis.cancel(); }catch(e){}
     clearInterval(ttsTimer); clearInterval(ttsPulse); clearTimeout(ttsGuard);
@@ -1649,8 +1702,8 @@ function makePlayer(uid, slides, aud){
   function play(){
     if(playing){ stop(); return; }
     playing=true;
-    /* 还没缓冲够就先亮「加载中」，出第一声后 onplaying 会切回「暂停」 */
-    const needBuf=!(mode==='audio'&&audio&&audioIdx===cur&&audio.readyState>=3);
+    /* readyState>=2 已经够出声，不必等整段缓冲好；角标延后 250ms 才出现 */
+    const needBuf=!(mode==='audio'&&audio&&audioIdx===cur&&audio.readyState>=2);
     if(playBtn) playBtn.innerHTML=needBuf?'\u23F3 加载中':'\u23F8 暂停';
     if(needBuf) bufWatch(true);
     /* 已经播到本段末尾（或整节结束）时，点播放就当重播本段，避免「点了没反应」 */
@@ -1661,6 +1714,7 @@ function makePlayer(uid, slides, aud){
       try{ audio.currentTime=Math.min(off, Math.max(0,(audio.duration||dur[cur])-0.12)); }catch(e){}
       try{ audio.playbackRate=rate; }catch(e){}
       const p=audio.play(); if(p&&p.catch) p.catch(function(){});
+      armStall();
       return;
     }
     playSlide(cur, true);
@@ -1682,20 +1736,25 @@ function makePlayer(uid, slides, aud){
       return;
     }
     cur=idx; posOf[idx]=off; render(); resetHl(idx); pulsedIdx=-1;
-    clearInterval(ttsTimer); clearInterval(ttsPulse); clearTimeout(ttsGuard);
+    clearInterval(ttsTimer); clearInterval(ttsPulse); clearTimeout(ttsGuard); clearStall();
     if(aud&&aud[idx]){
       mode='audio';
       const a=ensureAudio();
-      if(audioIdx!==idx){ audioIdx=idx; a.dataset.full=audUrl(aud[idx]); a.dataset.fb=''; a.dataset.alt='0'; a.src=audUrl(aud[idx]); pendingAt=off; prefetchUnit(aud.slice(idx+1)); armCdnWatch(a); }
+      if(audioIdx!==idx){
+        audioIdx=idx; a.dataset.full=audUrl(aud[idx]); a.dataset.fb=''; a.dataset.alt='0';
+        a.dataset.salt=''; a.dataset.sfb='';
+        a.src=audUrl(aud[idx]); pendingAt=off;
+        prefetchUnit(aud.slice(idx+1, idx+6)); armCdnWatch(a);
+      }
       else if(a.readyState>=1){ try{ a.currentTime=off; }catch(e){} pendingAt=null; }
       else pendingAt=off;
       try{ a.playbackRate=rate; }catch(e){}
       const f=off/(dur[idx]||1); setCaption(idx,f); maybePulse(idx,f); updateSeek();
-      if(was){ const p=a.play(); if(p&&p.catch) p.catch(function(){}); }
+      if(was){ const p=a.play(); if(p&&p.catch) p.catch(function(){}); armStall(); }
     }else{
-      mode='tts'; ttsStart=performance.now()-off*1000;
-      setCaption(idx, off/(dur[idx]||1)); updateSeek();
-      if(was) ttsSlide(idx);
+      mode='tts';
+      if(was) ttsSlide(idx, off);
+      else { ttsStart=performance.now()-off*1000; setCaption(idx, off/(dur[idx]||1)); updateSeek(); }
     }
   }
   const fracOf=function(ev){
@@ -1719,7 +1778,7 @@ function makePlayer(uid, slides, aud){
     rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];
     rateBtn.textContent=rate+'\u00D7';
     try{ if(audio) audio.playbackRate=rate; }catch(e){}
-    if(mode==='tts'&&playing) ttsSlide(cur);   /* 本机语音不支持改速，只能重读本段 */
+    if(mode==='tts'&&playing) ttsSlide(cur, posOf[cur]||0);   /* 本机语音不支持改速，按当前进度重读 */
   };
   if(fsBtn) fsBtn.onclick=function(){
     const el=wrap||document.querySelector('.vp');
