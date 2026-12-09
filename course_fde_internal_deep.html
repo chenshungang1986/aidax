@@ -231,16 +231,15 @@
     .cv-no{font-size:calc(42px*var(--k))}
   }
   .dots{position:absolute;top:calc(11px*var(--k));left:calc(14px*var(--k));display:flex;gap:calc(5px*var(--k));justify-content:flex-start;z-index:5;padding:calc(5px*var(--k)) calc(9px*var(--k));background:rgba(8,16,40,.42);border-radius:99px}
-  /* 缓冲反馈：点播放后立刻给「在加载」的确定感，别让人以为按钮坏了。
-     配音约 200–350KB，慢网下要 2–18 秒才能出第一声。 */
-  .pbuf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:9px;
-        background:rgba(8,16,40,.82);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;
-        backdrop-filter:blur(6px);z-index:5;pointer-events:none;white-space:nowrap}
+  /* 缓冲反馈：小角标，不盖字幕、不盖 PPT。配音慢网下要几秒，但画面要一直能看。 */
+  .pbuf{position:absolute;right:12px;top:12px;display:none;align-items:center;gap:7px;
+        background:rgba(8,16,40,.72);color:#fff;padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:600;
+        backdrop-filter:blur(6px);z-index:5;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
   .pbuf.on{display:flex}
-  .pbuf i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;
+  .pbuf i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.32);border-top-color:#fff;
           animation:pbspin .8s linear infinite;flex:none}
   @keyframes pbspin{to{transform:rotate(360deg)}}
-  @media (max-width:620px){.pbuf{font-size:12px;padding:8px 13px;gap:7px}}
+  @media (max-width:620px){.pbuf{right:8px;top:8px;font-size:10.5px;padding:5px 8px;gap:6px}}
   .dots i{width:calc(7px*var(--k));height:calc(7px*var(--k));border-radius:50%;background:rgba(255,255,255,.38)}
   .dots i.on{background:#fff}
   .vbar{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
@@ -575,8 +574,8 @@
 <script src="https://cdn.jsdelivr.net/gh/chenshungang1986/aidax@main/vendor/supabase-js.umd.js"></script>
 <script>if(typeof supabase==='undefined'){document.write('<scr'+'ipt src="./vendor/supabase-js.umd.js"><\/scr'+'ipt>');}</script>
 
-<!-- v206：脚本与配音一律用 commit sha 锁定（@main 是强缓存，仓库更新后仍回旧文件，实测踩过） -->
-<script src="./js/course_fde_internal_deep.v1.js"></script>
+<!-- v243：脚本加 ?v 破 CDN 缓存；配音缓冲改为右上角小角标 + 卡顿自动降级 -->
+<script src="./js/course_fde_internal_deep.v1.js?v=243"></script>
 
 
 
