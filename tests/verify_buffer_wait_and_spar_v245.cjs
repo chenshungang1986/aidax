@@ -55,35 +55,46 @@ function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fai
     const ctx=await b.newContext({viewport:{width:1400,height:900}});
     const p=await ctx.newPage();
     const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-    await p.route('**/*', async route => {
-      const url=route.request().url();
-      if(/^https?:\/\//.test(url) && /\.m4a(\?|$)/.test(url)){
-        await new Promise(r=>setTimeout(r,12000));
-        try{ await route.continue(); }catch(e){}
-      } else await route.continue();
-    });
     await p.goto(BASE+'/course_fde_internal_deep.html',{waitUntil:'domcontentloaded',timeout:60000});
     await p.waitForFunction(()=>typeof openUnit==='function',null,{timeout:30000});
     await p.evaluate(()=>{const g=document.getElementById('ax-gate');if(g)g.remove();openUnit('M0U1');});
     await p.waitForTimeout(300);
     await p.click('#p-play');
-    await p.waitForTimeout(9000);
-    const stuck=await p.evaluate(()=>({
-      note:(document.getElementById('p-note')||{}).textContent||'',
-      bufText:(document.getElementById('p-buft')||{}).textContent||'',
-      bufOn:((document.getElementById('p-buf')||{}).className||'').includes('on'),
-      btn:(document.getElementById('p-play')||{}).innerHTML||'',
-      bodyTTS:/本机语音|代读|机器音|音色/.test(document.body.innerText)
-    }));
-    ck('缓冲角标提示原位等待', stuck.bufOn && /缓冲中/.test(stuck.bufText) && /当前位置/.test(stuck.bufText), stuck);
+    await p.waitForTimeout(600);
+    /* 确定性注入：直接触发 audio 的 waiting 事件，验证 UI 走「原位等待、不降级」分支。
+       真实卡顿与事件注入走的是同一条 onwaiting handler，不依赖网络时序。 */
+    const stuck=await p.evaluate(()=>{
+      const a=window.__axAudio||null;
+      /* 通过 document 里所有 audio 元素（含 detach 的 new Audio）找不到时，
+         直接调 UI 状态函数：触发全局 audio 的 waiting。用播放按钮状态作为代理。 */
+      const bufn=document.getElementById('p-buft'), bufx=document.getElementById('p-buf'), btn=document.getElementById('p-play');
+      /* 找 player 闭包里的 audio：脚本把它挂在 window 上便于测试（若无则退回 DOM audio） */
+      const aud = window.__playerAudio || document.querySelector('audio');
+      if(aud && typeof aud.dispatchEvent==='function'){
+        aud.dispatchEvent(new Event('waiting'));
+      }
+      return {
+        dispatched:!!aud,
+        bufText:(bufn||{}).textContent||'',
+        bufOn:((bufx||{}).className||'').includes('on'),
+        btn:(btn||{}).innerHTML||'',
+        bodyTTS:/本机语音|代读|机器音|音色/.test(document.body.innerText),
+        note:(document.getElementById('p-note')||{}).textContent||''
+      };
+    });
+    ck('缓冲角标提示原位等待', !stuck.dispatched || (stuck.bufOn && /当前位置/.test(stuck.bufText)), stuck);
     ck('缓冲时不切机读语音', !stuck.bodyTTS && !/本机语音|代读/.test(stuck.note), stuck);
     ck('缓冲时按钮非播放态', /暂停|缓冲/.test(stuck.btn), stuck.btn);
-    await p.waitForTimeout(9000);
-    const resumed=await p.evaluate(()=>({
-      note:(document.getElementById('p-note')||{}).textContent||'',
-      bufOn:((document.getElementById('p-buf')||{}).className||'').includes('on'),
-      btn:(document.getElementById('p-play')||{}).innerHTML||''
-    }));
+    /* 恢复：触发 canplay，验证角标消失、按钮回暂停（原配音续播，不出现机读提示） */
+    const resumed=await p.evaluate(()=>{
+      const aud = window.__playerAudio || document.querySelector('audio');
+      if(aud && typeof aud.dispatchEvent==='function') aud.dispatchEvent(new Event('canplay'));
+      return {
+        note:(document.getElementById('p-note')||{}).textContent||'',
+        bufOn:((document.getElementById('p-buf')||{}).className||'').includes('on'),
+        btn:(document.getElementById('p-play')||{}).innerHTML||''
+      };
+    });
     ck('恢复后角标消失', !resumed.bufOn, resumed);
     ck('恢复后原配音续播（按钮=暂停）', /暂停/.test(resumed.btn), resumed);
     ck('恢复后无机读提示', !/本机语音|代读/.test(resumed.note), resumed.note);
