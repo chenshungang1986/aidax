@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* v245 回归：
+/* v246 回归（含 v245 全部用例 + CDN 全挂切站内）：
  * 1) 陪练单元（原本缺 u.spar）必须完整渲染，不再空白 / 不再降级卡
  * 2) 缓冲看门狗：卡顿时不切机读语音，停在当前位置显示等待；恢复后原配音续播
  * 用法：node tests/verify_buffer_wait_and_spar_v245.cjs
@@ -8,8 +8,8 @@
 const { chromium } = require('../node_modules/playwright');
 const BASE = process.env.AIDAX_BASE || 'http://127.0.0.1:8765';
 const SPAR = [
-  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v245.js'],
-  ['course_dev_deep.html','M1U7','course_dev_deep.v3.js']
+  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v246.js'],
+  ['course_dev_deep.html','M1U7','course_dev_deep.v4.js']
 ];
 let pass=0, fail=0;
 function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fail++;console.log('FAIL',name,extra===undefined?'':JSON.stringify(extra));} }
@@ -99,6 +99,45 @@ function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fai
     ck('恢复后原配音续播（按钮=暂停）', /暂停/.test(resumed.btn), resumed);
     ck('恢复后无机读提示', !/本机语音|代读/.test(resumed.note), resumed.note);
     ck('缓冲零 JS 错误', errs.filter(e=>!/net::ERR|Failed to load|favicon|jsdelivr|supabase/i.test(e)).length===0, errs);
+    await ctx.close();
+  }
+
+  // --- CDN 全挂 → 站内备用线路（v246 修复点）---
+  {
+    const ctx=await b.newContext({viewport:{width:1400,height:900}});
+    const p=await ctx.newPage();
+    const errs=[]; const hits=[];
+    p.on('pageerror',e=>errs.push(e.message));
+    p.on('request',r=>{const u=r.url(); if(/\.m4a/.test(u)) hits.push(u);});
+    /* 掐掉所有 jsDelivr 请求，模拟 CDN 在用户网络下完全不可用；只留站内路径 */
+    await p.route('**/*', async route=>{
+      const u=route.request().url();
+      if(/\.m4a/.test(u) && /jsdelivr\.net/.test(u)){ try{await route.abort();}catch(e){} return; }
+      await route.continue();
+    });
+    await p.goto(BASE+'/course_fde_internal_deep.html',{waitUntil:'domcontentloaded',timeout:60000});
+    await p.waitForFunction(()=>typeof openUnit==='function',null,{timeout:30000});
+    await p.evaluate(()=>{const g=document.getElementById('ax-gate');if(g)g.remove();openUnit('M1U1');});
+    await p.waitForTimeout(600);
+    await p.click('#p-play');
+    let ok=null;
+    for(let i=0;i<8;i++){
+      await p.waitForTimeout(4000);
+      const st=await p.evaluate(()=>{
+        const a=window.__playerAudio;
+        return {btn:(document.getElementById('p-play')||{}).innerHTML||'',
+          bufOn:((document.getElementById('p-buf')||{}).className||'').includes('on'),
+          note:(document.getElementById('p-note')||{}).textContent||'',
+          t:a?+(a.currentTime||0).toFixed(2):null, rs:a?a.readyState:null,
+          src:a?(a.currentSrc||''):''};
+      });
+      if(!st.bufOn && /暂停/.test(st.btn) && st.rs>=2){ ok=st; break; }
+    }
+    const site=hits.filter(u=>/\/audio\/fde_internal_deep_clone\//.test(u)).length;
+    ck('CDN 全挂时改用站内音频', !!ok && /fde_internal_deep_clone/.test((ok&&ok.src)||''), {ok,siteReq:site});
+    ck('切换后从原进度续播', !!ok && ok.t>0.5, ok);
+    ck('切换后无机读提示', !/本机语音|代读/.test((ok&&ok.note)||''), ok&&ok.note);
+    ck('切换链路零 JS 错误', errs.filter(e=>!/net::ERR|Failed to load|favicon|jsdelivr|supabase/i.test(e)).length===0, errs);
     await ctx.close();
   }
 
