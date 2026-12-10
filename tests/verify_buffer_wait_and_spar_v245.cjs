@@ -121,7 +121,9 @@ function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fai
     await p.waitForTimeout(600);
     await p.click('#p-play');
     let ok=null;
-    for(let i=0;i<8;i++){
+    /* jsDelivr 冷缓存时会 302 到 raw.githubusercontent，国内可能要十几秒才回来；
+       这里给到 60 秒窗口，验证的是「最终一定接上」，不是「多快接上」。 */
+    for(let i=0;i<15;i++){
       await p.waitForTimeout(4000);
       const st=await p.evaluate(()=>{
         const a=window.__playerAudio;
