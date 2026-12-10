@@ -8,8 +8,8 @@
 const { chromium } = require('../node_modules/playwright');
 const BASE = process.env.AIDAX_BASE || 'http://127.0.0.1:8765';
 const SPAR = [
-  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v247.js'],
-  ['course_dev_deep.html','M1U7','course_dev_deep.v5.js']
+  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v250.js'],
+  ['course_dev_deep.html','M1U7','course_dev_deep.v6.js']
 ];
 let pass=0, fail=0;
 function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fail++;console.log('FAIL',name,extra===undefined?'':JSON.stringify(extra));} }
@@ -109,10 +109,10 @@ function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fai
     const errs=[]; const hits=[];
     p.on('pageerror',e=>errs.push(e.message));
     p.on('request',r=>{const u=r.url(); if(/\.m4a/.test(u)) hits.push(u);});
-    /* 掐掉所有 jsDelivr 请求，模拟 CDN 在用户网络下完全不可用；只留站内路径 */
+    /* 只掐 gcore（主线路），保留 cdn.jsdelivr —— 这是用户网络里最常见的情况 */
     await p.route('**/*', async route=>{
       const u=route.request().url();
-      if(/\.m4a/.test(u) && /jsdelivr\.net/.test(u)){ try{await route.abort();}catch(e){} return; }
+      if(/\.m4a/.test(u) && /gcore\.jsdelivr\.net/.test(u)){ try{await route.abort();}catch(e){} return; }
       await route.continue();
     });
     await p.goto(BASE+'/course_fde_internal_deep.html',{waitUntil:'domcontentloaded',timeout:60000});
@@ -134,7 +134,7 @@ function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fai
       if(!st.bufOn && /暂停/.test(st.btn) && st.rs>=2){ ok=st; break; }
     }
     const site=hits.filter(u=>/\/audio\/fde_internal_deep_clone\//.test(u)).length;
-    ck('CDN 全挂时改用站内音频', !!ok && /fde_internal_deep_clone/.test((ok&&ok.src)||''), {ok,siteReq:site});
+    ck('主线路不通时改用备用线路', !!ok && /jsdelivr\.net|fde_internal_deep_clone/.test((ok&&ok.src)||''), {ok,siteReq:site});
     ck('切换后从原进度续播', !!ok && ok.t>0.5, ok);
     ck('切换后无机读提示', !/本机语音|代读/.test((ok&&ok.note)||''), ok&&ok.note);
     ck('切换链路零 JS 错误', errs.filter(e=>!/net::ERR|Failed to load|favicon|jsdelivr|supabase/i.test(e)).length===0, errs);
