@@ -4959,6 +4959,10 @@ const ENTRY_COURSES = [
   {k:'fde_internal', n:'FDE 企业内部版', s:'从命题到上线验收', d:'企业内训', c:'#0ea5e9', ready:true, note:'内部场景 · 命题制 · 64 单元'}
 ];
 const ENTRY_ROLE_OF = {newbie:'graduate', fde:'fde'};
+// v244：反向映射（岗位 → 选课课 key）。原 entryEnterCourse 误把 ENTRY_ROLE_OF 当反表用，
+// graduate 查不到就退化成 'graduate'，而 afCourseIdx 只认 'newbie'（/^newbie_grad/），
+// 结果 idx=-1 → 误报「该课程即将上线」。这里补上真正的反表，保证 newbie/fde 通道都能命中。
+const ENTRY_KEY_OF_ROLE = {graduate:'newbie', fde:'fde'};
 function afSteps(names, cur) {
   return '<div class="af-steps">' + names.map(function(x,i){
     return '<div class="af-step '+(i<cur?'done':i===cur?'on':'')+'"><span class="af-n">'+(i<cur?'✓':(i+1))+'</span>'+x+'</div>' + (i<names.length-1?'<div class="af-line"></div>':'');
@@ -5128,6 +5132,15 @@ S.entryPickCourse = function(k) {
   // v241：企业内训独立课 —— 不走「选行业/岗位 → 主站课程视图」这条路，
   // 它是一整门独立深版课（8 模块 64 单元），直接开门控过的独立页面。
   if (k === 'fde_internal') { S.fdeInternalPeek(); return; }
+  // v244：AI 通识实战定向应届生/新人 —— 行业岗位固定为 newbie × graduate，
+  // 不存在「选行业/岗位」的真实分叉，直接锁定这对组合进深版课，不再多一步空转。
+  if (k === 'newbie') {
+    S._entryCourse = k;
+    S._entryPosition = 'graduate';
+    S._entryIndustry = 'newbie';
+    S.entryEnterCourse();
+    return;
+  }
   // v234：未交付课程置灰拦截——即使误触也不进选场景流程
   var picked = null;
   for (var i = 0; i < ENTRY_COURSES.length; i++) {
@@ -5158,7 +5171,8 @@ S.entryEnterCourse = function() {
   if (role === 'fde') ind = 'fde';
   S.role = role; S.industry = ind || 'mfg';
   var list = courseListFor(S.role, S.industry) || [];
-  var key = ENTRY_ROLE_OF[role] || role;
+  // v244：岗位→课 key 必须用反表；graduate 应映射到 'newbie' 才能匹配 newbie_grad_m0..m7。
+  var key = ENTRY_KEY_OF_ROLE[role] || role;
   var idx = afCourseIdx(key, list);
   if (idx < 0) { showToast('该课程即将上线，先选另一门试试'); return; }
   S.courseIdx = idx; S.courseTaskIdx = 0; S.pptCurrentSlide = 0; S.voicePlaying = false;
