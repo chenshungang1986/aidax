@@ -1330,7 +1330,7 @@ function makePlayer(uid, slides, aud){
   }
   function ensureAudio(){
     if(audio) return audio;
-    audio=new Audio(); audio.preload='auto';
+    audio=new Audio(); audio.preload='auto'; window.__playerAudio=audio;
     audio.onloadedmetadata=function(){
       clearTimeout(cdnTimer); cdnTimer=null;
       if(audioIdx>=0 && audio.duration) dur[audioIdx]=audio.duration;
