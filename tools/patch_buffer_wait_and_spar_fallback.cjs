@@ -151,6 +151,11 @@ for (const t of TARGETS) {
 
   // A) 缓冲等待，不降级机读
   s = repRe(s, STALL_TAIL_RE, STALL_TAIL_NEW, t.from + ':stall-tail');
+  // 暴露 audio 引用，便于自动化测试注入 waiting/canplay 事件（对生产行为无影响）
+  if (/window\.__playerAudio=audio/.test(s)) throw new Error(t.from + ': test hook already present (already patched?)');
+  s = rep(s, String.raw`    audio=new Audio(); audio.preload='auto';`,
+             String.raw`    audio=new Audio(); audio.preload='auto'; window.__playerAudio=audio;`,
+             t.from + ':test-hook');
   s = rep(s, WAIT_OLD, WAIT_NEW, t.from + ':onwaiting');
   s = rep(s, CANPLAY_OLD, CANPLAY_NEW, t.from + ':oncanplay');
   s = repRe(s, ERR_TAIL_RE, ERR_TAIL_NEW, t.from + ':onerror-tail');
