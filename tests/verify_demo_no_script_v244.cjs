@@ -5,8 +5,8 @@
 const { chromium } = require('playwright');
 
 const CASES = [
-  { file: 'course_fde_internal_deep.html', uid: 'M0U3', ver: 'v244' },
-  { file: 'course_fde_deep.html',          uid: 'M0U2', ver: 'v20'  }
+  { file: 'course_fde_internal_deep.html', uid: 'M0U3', ver: 'v245' },
+  { file: 'course_fde_deep.html',          uid: 'M0U2', ver: 'v21'  }
 ];
 const BASE = process.env.AIDAX_BASE || 'http://127.0.0.1:8765';
 
