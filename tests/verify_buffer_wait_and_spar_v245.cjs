@@ -8,8 +8,8 @@
 const { chromium } = require('../node_modules/playwright');
 const BASE = process.env.AIDAX_BASE || 'http://127.0.0.1:8765';
 const SPAR = [
-  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v246.js'],
-  ['course_dev_deep.html','M1U7','course_dev_deep.v4.js']
+  ['course_fde_internal_deep.html','M0U5','course_fde_internal_deep.v247.js'],
+  ['course_dev_deep.html','M1U7','course_dev_deep.v5.js']
 ];
 let pass=0, fail=0;
 function ck(name, ok, extra){ if(ok){pass++;console.log('PASS',name);} else {fail++;console.log('FAIL',name,extra===undefined?'':JSON.stringify(extra));} }
