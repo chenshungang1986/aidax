@@ -48,9 +48,10 @@ const ADMIN_SESSION = () => ({ user: '管理员', name: '管理员', role: 'admi
 
   // ===== A. 静态 + 接口权限 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 已切到 app.v197.js?v=272（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v197\.js\?v=272/g) || []).length === 2 && !/app\.v196\.js/.test(appHtml), (appHtml.match(/app\.v19\d\.js\?v=\d+/g) || []).join(','));
-  const appSrc = (await get(BASE + '/js/app.v197.js?t=' + Date.now())).body || '';
-  ck('A2 app.v197.js 含 trackConv + 5 个结果页事件 + 转化漏斗后台页', /function trackConv\(/.test(appSrc) && /result_view/.test(appSrc) && /preview_click/.test(appSrc) && /redeem_click/.test(appSrc) && /price_click/.test(appSrc) && /contact_click/.test(appSrc) && /function renderAdminConv\(/.test(appSrc) && /\['conv','转化漏斗'\]/.test(appSrc), appSrc.length + 'B');
+  ck('A1 app.html 已切到 v272+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v19\d\.js\?v=2(72|73)/g) || []).length === 2 && !/app\.v196\.js/.test(appHtml), (appHtml.match(/app\.v19\d\.js\?v=\d+/g) || []).join(','));
+  const appRef = /\.\/js\/(app\.v\d+\.js)\?v=\d+/.exec(appHtml) || [null, 'app.v197.js'];
+  const appSrc = (await get(BASE + '/js/' + appRef[1] + '?t=' + Date.now())).body || '';
+  ck('A2 ' + appRef[1] + ' 含 trackConv + 5 个结果页事件 + 转化漏斗后台页', /function trackConv\(/.test(appSrc) && /result_view/.test(appSrc) && /preview_click/.test(appSrc) && /redeem_click/.test(appSrc) && /price_click/.test(appSrc) && /contact_click/.test(appSrc) && /function renderAdminConv\(/.test(appSrc) && /\['conv','转化漏斗'\]/.test(appSrc), appSrc.length + 'B');
   const COURSES = ['course_dev_deep.html', 'course_mkt_deep.html', 'course_hr_deep.html', 'course_fde_internal_deep.html', 'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html'];
   let pagesOk = true; const bad = [];
   for (const pg of COURSES) {
