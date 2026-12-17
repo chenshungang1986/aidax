@@ -1,0 +1,99 @@
+{
+  "v": "v271",
+  "at": "2026-12-17T01:24Z",
+  "final": {
+    "repo": "chenshungang1986/aidax",
+    "repo_id": 1499988160,
+    "visibility": "public",
+    "commits": [
+      "d3dfba94cd (Initial commit)",
+      "d5bbbaa401335b32584340176d3fbd85e0d6a0dd (snapshot)"
+    ],
+    "files": 198,
+    "audio_in_head": false,
+    "pages": {
+      "cname": "aidax.cn",
+      "status": "built",
+      "cert": "approved",
+      "https_enforced": false
+    },
+    "site": "https://aidax.cn 200"
+  },
+  "private_repos": {
+    "aidax_old": {
+      "name": "aidax-old-20261216",
+      "private": true,
+      "sizeKB": 947932,
+      "id": 1259329409
+    },
+    "aidax_tmpl": {
+      "name": "aidax-tmpl-20261216",
+      "private": true,
+      "sizeKB": 826519,
+      "id": 1499539653
+    },
+    "aidax_audio": {
+      "name": "aidax-audio",
+      "private": true,
+      "sizeKB": 1111407,
+      "id": 1471405930
+    },
+    "probe": {
+      "name": "aidax-pages-probe-20261216",
+      "private": true,
+      "sizeKB": 0,
+      "id": 1499537882,
+      "delete_status": 403
+    }
+  },
+  "private_pages_probe": {
+    "status": 422,
+    "message": "Your current plan does not support GitHub Pages for this repository."
+  },
+  "delete_repo_status": {
+    "status": 403,
+    "message": "Must have admin rights to Repository."
+  },
+  "template_generate_leak": {
+    "note": "模板生成仓与源仓共享对象库，旧 commit 仍可读",
+    "raw": "200",
+    "api_tree": "200",
+    "jsdelivr": "200"
+  },
+  "old_commit": "52590660f9f1c011847e154403cff836adff1eb5",
+  "old_commit_checks": {
+    "raw aidaX oldsha hr v5 js": 404,
+    "raw aidaX oldsha audio": 404,
+    "api commit": 422,
+    "raw aidax@main hr v5 js": 404,
+    "raw aidax@main audio": 404,
+    "raw aidax-old-20261216": 404,
+    "raw aidax-tmpl-20261216": 404,
+    "raw aidax@main app.html": 200,
+    "jsdelivr oldsha hr v5 js": 200,
+    "jsdelivr oldsha dev v9 js": 404,
+    "jsdelivr oldsha mkt v10 js": 404,
+    "jsdelivr oldsha newbie": 404,
+    "jsdelivr oldsha finance": 404,
+    "jsdelivr oldsha retail": 404,
+    "jsdelivr oldsha auto": 404,
+    "jsdelivr oldsha fde_internal": 404,
+    "jsdelivr aidax-audio@main audio": 301,
+    "raw aidax main app.html": 200
+  },
+  "regress_online": {
+    "verify_v268_course_auth": "15/15",
+    "verify_v269_result_conversion": "24/24",
+    "verify_v270_audio_gate": "30/30",
+    "verify_v261_deliverable_review": "45/45",
+    "verify_v266_entry_scene": "22/22"
+  },
+  "site_checks": {
+    "/": "200/270457",
+    "/app.html": "200/85367",
+    "/js/app.v196.js": "200/1381193",
+    "/course_hr_deep.html": "200/64497",
+    "/course_dev_deep.html": "200/64761",
+    "/js/course_auth.v270.js": "200/16909"
+  }
+}
