@@ -1,0 +1,73 @@
+{
+  "base": "https://aidax.cn",
+  "at": "2026-12-17T02:12:37.526Z",
+  "passed": 13,
+  "total": 13,
+  "checks": [
+    {
+      "name": "A1 app.html 已切到 app.v198.js?v=273（主 + 兜底 2 处）",
+      "ok": true,
+      "info": "app.v198.js?v=273,app.v198.js?v=273"
+    },
+    {
+      "name": "A2 app.v198.js 含学员报告函数 + 看板报告按钮 + A4 打印样式",
+      "ok": true,
+      "info": "966848B"
+    },
+    {
+      "name": "B1 学习看板学员表新增「学习报告」列，每行一个「📄 报告」按钮（3 人）",
+      "ok": true,
+      "info": "{\"n\":3,\"owners\":[\"user:stu_a\",\"user:stu_b\",\"user:stu_c\"],\"hasTh\":true}"
+    },
+    {
+      "name": "B2 报告窗口抬头/学员信息齐全（学员学习报告 · 张三 · 企业 · 岗位 · 出具日期）",
+      "ok": true,
+      "info": "学员学习报告 · 张三"
+    },
+    {
+      "name": "B3 四个 KPI 正确（78 分 / 75%（6/8 单元）/ 1 通过 / 评审通过）",
+      "ok": true,
+      "info": "🖨️ 打印 / 另存为 PDF 关闭 学员学习报告 AIDAX · 企业 AI 落地实战培训 出具日期：2026-12-17 学员：张三 企业：测试智能制造有限公司 岗位：生产主管 出具人：管理员 78 分 测评综合分（满分 100） 75% 课程完成率（6/8 单元） 1 通过 交付物评审（待改进 0） 评审通过 当前学习状态 一、能力测评（8 维，0–4 分折算百分比） 提示词工程 75% AI工具实战 25% AI数据分析与决策"
+    },
+    {
+      "name": "B4 8 维能力条渲染（8 条 + dev 3/4=75%）",
+      "ok": true,
+      "info": "提示词工程 75% | AI工具实战 25% | AI数据分析与决策 50% | AI内容创作 50% | AI辅助开发 75% | AI协同工作流 100% | AI安全与合规 50% | AI战略思维 100%"
+    },
+    {
+      "name": "B5 课程模块进度表含 newbie_grad_m0 6/8 75%，评审记录含 M0U3 82 通过",
+      "ok": true,
+      "info": "课程模块 完成 / 总单元 完成率 评审通过 待改进 newbie_grad_m0 6/8 75% 1 0"
+    },
+    {
+      "name": "B6 报告加载后自动调用 window.print()（可直接另存 PDF）+ 含打印按钮与媒体打印样式",
+      "ok": true,
+      "info": "{\"printed\":true,\"btn\":true}"
+    },
+    {
+      "name": "B7 Playwright 导出 A4 PDF 成功（样例 sample_report.pdf）",
+      "ok": true,
+      "info": "322988B"
+    },
+    {
+      "name": "B8 报告页无 JS 报错",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C1 企业管理员看板只列本企业 2 名学员（无王五/别家公司）",
+      "ok": true,
+      "info": "{\"btns\":[\"user:stu_a\",\"user:stu_b\"],\"crossOpened\":false,\"direct\":false}"
+    },
+    {
+      "name": "C2 企业管理员越权打开别家企业学员报告被拒（learnReport 返回 false）",
+      "ok": true,
+      "info": "false"
+    },
+    {
+      "name": "C3 企业管理员页无 JS 报错",
+      "ok": true,
+      "info": ""
+    }
+  ]
+}
