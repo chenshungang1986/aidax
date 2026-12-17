@@ -66,7 +66,7 @@ const AI_JSON = JSON.stringify({
     const errsA = []; pA.on('pageerror', e => errsA.push(e.message));
     await pA.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded', timeout: 90000 });
     await pA.waitForFunction(() => typeof S !== 'undefined', null, { timeout: 30000 });
-    ck('A0 主站引用 app.v193.js?v=262', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69|72)/.test((await pA.evaluate(() => (document.querySelector('script[src*="app.v"]') || {}).src || ''))));
+    ck('A0 主站引用 app.v193.js?v=262', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69|72|73)/.test((await pA.evaluate(() => (document.querySelector('script[src*="app.v"]') || {}).src || ''))));
     for (const [html, js] of ALL) {
       const r = await pA.evaluate(async ({ html, js }) => {
         try {
