@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-17T01:21Z",
+  "suite": {
+    "verify_v268_course_auth": "15/15",
+    "verify_v269_result_conversion": "24/24",
+    "verify_v270_audio_gate": "30/30",
+    "verify_v261_deliverable_review": "45/45",
+    "verify_v266_entry_scene": "22/22"
+  },
+  "note": "AIDAX_BASE=https://aidax.cn; v270 with AIDAX_AUDIO_PRIVATE=1"
+}
