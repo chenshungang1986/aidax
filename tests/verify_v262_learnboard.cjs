@@ -52,7 +52,7 @@ function seedAdmin(role) {
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded', timeout: 90000 });
     await p.waitForFunction(() => typeof S !== 'undefined' && typeof renderAdminLearnBoard === 'function', null, { timeout: 30000 });
-    ck('A1 主站引用 app.v193.js?v=262', /app\.v19[0-9]\.js\?v=2(62|66|68|69|72)/.test(await p.evaluate(() => (document.querySelector('script[src*="app.v"]') || {}).src || '')));
+    ck('A1 主站引用 app.v193.js?v=262', /app\.v19[0-9]\.js\?v=2(62|66|68|69|72|73)/.test(await p.evaluate(() => (document.querySelector('script[src*="app.v"]') || {}).src || '')));
 
     const view = await p.evaluate(() => {
       S.view = 'admin'; S.adminTab = 'learnboard'; render();
