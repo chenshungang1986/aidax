@@ -38,7 +38,7 @@ const initScript = () => {
       src: (document.querySelector('script[src*="app.v"]') || {}).src || '',
       hasFn: typeof quizLocalSource === 'function' && typeof quizMappedScores === 'function'
     }));
-    ck('A1 页面引用 app.v192.js?v=261 且回查函数存在', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69)/.test(a1.src) && a1.hasFn, a1.src);
+    ck('A1 页面引用 app.v192.js?v=261 且回查函数存在', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69|72)/.test(a1.src) && a1.hasFn, a1.src);
 
     const loaded = await p.evaluate(async () => {
       for (let i = 0; i < 3; i++) {
