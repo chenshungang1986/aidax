@@ -52,8 +52,12 @@
 
 ## 5. 上线与线上验证
 
-- 推送：`node tools/push_v269.cjs`（先 js/脚本/9 个课程页，最后 app.html 切 `app.v196.js?v=269`）。
-- 线上验证：_ONLINE_PLACEHOLDER_
+- 推送：`node tools/push_v269.cjs`（先 js/脚本/9 个课程页，最后 app.html 切 `app.v196.js?v=269`），36 个文件全部成功。
+- 线上生效确认：`app.html` 2 处 `./js/app.v196.js?v=269`；9 个课程页均为 `./js/course_auth.v269.js?v=269`；`/js/course_auth.v269.js?v=269` 200。
+- 线上验证（2026-12-16，`AIDAX_BASE=https://aidax.cn`）：
+  - `tests/verify_v269_result_conversion.cjs` **24/24**（D5 仅本地跑，线上跳过；`review_v269_conversion_20261216/result_online.json`）
+  - 线上回归：v268 **15/15**｜v261 **45/45**｜v266 **22/22**｜v262 **13/13**｜v259 **24/24**｜v260 **6/6**｜v253 **23/23**，全部通过。
+- 备注：v270 上线后 9 个课程页加载器改为 `course_auth.v270.js?v=270`（v269 版新增的试看 RPC/横幅/价格与邀请码入口全部保留；`verify_v269` 的 A2/A3 已改成匹配任意版本号加载器，A2 仍校验当前加载器含试看能力）。
 
 ## 6. 回滚
 
