@@ -1,0 +1,131 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "at": "2026-12-16T15:57:56.528Z",
+  "checks": [
+    {
+      "name": "A1 app.html 已切到 app.v196.js?v=269（主 + 兜底 2 处）",
+      "ok": true,
+      "info": "app.v196.js?v=269,app.v196.js?v=269"
+    },
+    {
+      "name": "A2 course_auth.v269.js 含 preview RPC + 试看横幅 + 价格/邀请码入口",
+      "ok": true,
+      "info": "12796B"
+    },
+    {
+      "name": "A3 9 个课程页全部引用 course_auth.v269.js?v=269",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "B1 结果页出现「④ 现在就动手」+ 试看按钮（指向对应深版课 ?preview=1）",
+      "ok": true,
+      "info": "{\"href\":\"course_hr_deep.html?preview=1\",\"txt\":\"不用先登录、不用邀请码：免费试看这门课的第 1 个单元，看完再决定要不要开通全量课程。 升级路径：体验版 ¥199 / 14 天（第一章试听） → 标准版 ¥6\"}"
+    },
+    {
+      "name": "B2 升级路径文案：体验版 ¥199 / 14 天 → 标准版 ¥699 / 账号 / 年（全量 9 门课）",
+      "ok": true,
+      "info": "不用先登录、不用邀请码：免费试看这门课的第 1 个单元，看完再决定要不要开通全量课程。 升级路径：体验版 ¥199 / 14 天（第一章试听） → 标准版 ¥699 / 账号 / 年（全量 9 门课） 免费试看第 1 个单元 → 输入邀请码开通 查看价格与升级说明 联系客服开通"
+    },
+    {
+      "name": "B3 直达动作齐全：邀请码按钮 / 查看价格 index.html#price / 联系客服 index.html#contact",
+      "ok": true,
+      "info": "{\"redeem\":true,\"price\":\"index.html#price\",\"contact\":\"index.html#contact\"}"
+    },
+    {
+      "name": "B4 deepCourseUrlOf 覆盖 9 门课映射",
+      "ok": true,
+      "info": "{\"dev/general\":\"course_dev_deep.html\",\"pm/finance\":\"course_finance_pm_deep.html\",\"pm/auto\":\"course_auto_ai_pm_deep.html\",\"pm/retail\":\"course_retail_pm_deep.html\",\"mkt/general\":\"course_mkt_deep.html\",\"hr/general\":\"course_hr_deep.html\",\"fde/fde\":\"course_fde_deep.html\",\"graduate/newbie\":\"course_newbie_"
+    },
+    {
+      "name": "B5 未开通学员点「输入邀请码开通」弹出邀请码输入框",
+      "ok": true,
+      "info": "{\"text\":\"× 输入邀请码 测评免费，无需邀请码；观看课程需要先开通。已有邀请码直接输入激活；还没有邀请码，可以先看价格、或联系客服开通（试学 ¥199 / 14 天，标准\",\"input\":true}"
+    },
+    {
+      "name": "B6 结果页无 JS 报错",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "B7 app.html?redeem=1 进入自动弹邀请码输入框（试看横幅落地）",
+      "ok": true,
+      "info": "{\"modal\":true,\"input\":true}"
+    },
+    {
+      "name": "C1 未登录打开 hr?preview=1：正常渲染第 1 单元（mode=preview、无遮罩、无 JS 报错）",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"preview\",\"slug\":\"hr_deep\",\"version\":\"course_hr_deep.v5.js\",\"bytes\":242626,\"sha256\":\"8d85f4a4fe1c1e2721d9af22dbd6dae0874d73ca65f740009fffd108c21aab45\",\"preview\":true},\"mods\":1,\"units\":1,\"gate\":false,\"errs\":[],\"reqs\":[\"aidax_course_preview\"]}"
+    },
+    {
+      "name": "C2 试看内容只含第 1 单元：QUIZ_BANK/AUDIO 仅首单元 key、模块测验为空",
+      "ok": true,
+      "info": "{\"qbKeys\":[\"M0U1\"],\"quizKeys\":[],\"audioKeys\":[\"M0U1\"]}"
+    },
+    {
+      "name": "C3 试看页面不含第 2 个单元 / 第 2 个模块的标题（防泄露）",
+      "ok": true,
+      "info": "{\"u\":[\"47.9% 在部署、2.7% 用深了：三组数字看懂 2026\"],\"t2\":\"HR 三梯队：招聘跑在前，绩效薪\",\"m2\":\"从业务目标到岗位标准：为什么先有\"}"
+    },
+    {
+      "name": "C4 试看横幅固定在顶部（sticky）、含升级文案与两个按钮",
+      "ok": true,
+      "info": "{\"pos\":\"sticky\",\"links\":[\"app.html?redeem=1\",\"index.html#price\"],\"text\":\"试看版仅开放第 1 个单元「开篇」｜体验版 ¥199 / 14 天（第一章试听）→ 标准版 ¥699 / 账号 / 年（全量 9 门课） 输入邀请码开通 → 查看价格 → ×\"}"
+    },
+    {
+      "name": "C5 anon key 直调 aidax_course_preview(hr_deep)：preview 裁剪版（1 模块 1 单元，无第 2 模块标题）",
+      "ok": true,
+      "info": "{\"status\":200,\"bytes\":242626,\"mods\":1,\"u\":1}"
+    },
+    {
+      "name": "C6 试看体积 < 整课 20%",
+      "ok": true,
+      "info": "242626 / 1824167 = 13.3%"
+    },
+    {
+      "name": "C7 不存在的 slug 返回 {ok:false, reason:not-found}（不报错、不泄露）",
+      "ok": true,
+      "info": "{\"ok\": false, \"reason\": \"not-found\"}"
+    },
+    {
+      "name": "C8 9 门课免登录 ?preview=1 全部正常渲染（各 1 模块 1 单元 + 横幅 + 无报错）",
+      "ok": true,
+      "info": "dev_deep:1x1 mkt_deep:1x1 hr_deep:1x1 fde_internal:1x1 finance_pm:1x1 newbie_deep:1x1 retail_pm:1x1 auto_ai_pm:1x1 fde_deep:1x1"
+    },
+    {
+      "name": "C9 390px 移动端试看页无横向溢出且横幅可见",
+      "ok": true,
+      "info": "overflow=0"
+    },
+    {
+      "name": "D1 已登录但无权益用户带 ?preview=1 → 仍可试看（mode=preview，非遮罩）",
+      "ok": true,
+      "info": "{\"ok\":true,\"mode\":\"preview\",\"slug\":\"hr_deep\",\"version\":\"course_hr_deep.v5.js\",\"bytes\":242626,\"sha256\":\"8d85f4a4fe1c1e2721d9af22dbd6dae0874d73ca65f740009fffd108c21aab45\",\"preview\":true}"
+    },
+    {
+      "name": "D2 已授权用户带 ?preview=1 → 走正常鉴权拿完整课（mode=server，8 模块 64 单元，无试看横幅）",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"server\",\"slug\":\"hr_deep\",\"version\":\"course_hr_deep.v5.js\",\"bytes\":1824167,\"sha256\":\"567ccf8cbe53297daaff544e28c3ebd1ad2cafa219beaa7f3429548862c35ca9\"},\"mods\":8,\"units\":64,\"bar\":false}"
+    },
+    {
+      "name": "D3 未登录不带 preview 直接开课程页仍被拦（no-session，不下发内容）",
+      "ok": true,
+      "info": "{\"ok\":false,\"reason\":\"no-session\",\"slug\":\"hr_deep\"}"
+    },
+    {
+      "name": "D4 已登录无权益不带 preview 仍被拦（no-entitlement，不下发内容）",
+      "ok": true,
+      "info": "{\"ok\":false,\"reason\":\"no-entitlement\",\"slug\":\"hr_deep\"}"
+    },
+    {
+      "name": "D5 本地 loopback 非预览仍走本地 data-src 回退（mode=local，64 单元）",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"local\",\"slug\":\"hr_deep\"},\"mods\":8,\"units\":64}"
+    },
+    {
+      "name": "D6 已开通用户结果页照常显示转化区块（金融×PM → 金融深版课试看链接）不报错",
+      "ok": true,
+      "info": "{\"card\":true,\"href\":\"course_finance_pm_deep.html?preview=1\"} errs="
+    }
+  ]
+}

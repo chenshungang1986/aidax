@@ -1,0 +1,1095 @@
+{
+  "ts": "2026-12-16T06:30:13.839Z",
+  "totalP0": 0,
+  "totalFail": 1,
+  "reports": [
+    {
+      "key": "hr_deep",
+      "name": "AI 人资实战",
+      "page": "course_hr_deep.html",
+      "js": "js/course_hr_deep.v5.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[8,8,8,8] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 1"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 1,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "mkt_deep",
+      "name": "AI 营销实战",
+      "page": "course_mkt_deep.html",
+      "js": "js/course_mkt_deep.v10.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[9,7,7,9] max=28.1%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          9,
+          7,
+          7,
+          9
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "fde_internal",
+      "name": "FDE 企业内部版",
+      "page": "course_fde_internal_deep.html",
+      "js": "js/course_fde_internal_deep.v255.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":17,\"demo\":16,\"todo\":16,\"spar\":15}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=68 dist=[17,17,17,17] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=16 dist=[4,4,4,4] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 15/15"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 17,
+          "demo": 16,
+          "todo": 16,
+          "spar": 15
+        },
+        "unitQuizTotal": 68,
+        "moduleQuizTotal": 16,
+        "unitQuizDist": [
+          17,
+          17,
+          17,
+          17
+        ],
+        "moduleQuizDist": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 15,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "fde_deep",
+      "name": "FDE 前线部署",
+      "page": "course_fde_deep.html",
+      "js": "js/course_fde_deep.v28.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":17,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=128 dist=[32,32,32,32] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=16 dist=[5,4,4,3] max=31.3%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 65,
+        "steps": {
+          "understand": 17,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 128,
+        "moduleQuizTotal": 16,
+        "unitQuizDist": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "moduleQuizDist": [
+          5,
+          4,
+          4,
+          3
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "dev_deep",
+      "name": "AI Coding（研发）",
+      "page": "course_dev_deep.html",
+      "js": "js/course_dev_deep.v9.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":46,\"todo\":12,\"spar\":7}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=129 dist=[33,32,32,32] max=25.6%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=16 dist=[5,4,4,3] max=31.3%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/12"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 12 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 7/7"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 65,
+        "steps": {
+          "understand": 46,
+          "todo": 12,
+          "spar": 7
+        },
+        "unitQuizTotal": 129,
+        "moduleQuizTotal": 16,
+        "unitQuizDist": [
+          33,
+          32,
+          32,
+          32
+        ],
+        "moduleQuizDist": [
+          5,
+          4,
+          4,
+          3
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 12,
+        "genericTemplate": 0,
+        "sparN": 7,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "newbie_deep",
+      "name": "AI 通识（新人与应届生）",
+      "page": "course_newbie_deep.html",
+      "js": "js/course_newbie_deep.v194.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[8,8,8,8] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "auto_ai_pm",
+      "name": "汽车 AI 产品经理",
+      "page": "course_auto_ai_pm_deep.html",
+      "js": "js/course_auto_ai_pm_deep.v195.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[8,8,8,8] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "finance_pm",
+      "name": "金融 AI 产品经理",
+      "page": "course_finance_pm_deep.html",
+      "js": "js/course_finance_pm_deep.v194.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[8,8,8,8] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": false,
+          "detail": "M2U5:demo 过短; M3U5:demo 过短"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    },
+    {
+      "key": "retail_pm",
+      "name": "零售 AI 产品经理",
+      "page": "course_retail_pm_deep.html",
+      "js": "js/course_retail_pm_deep.v193.js",
+      "checks": [
+        {
+          "id": "C1",
+          "level": "P0",
+          "title": "课程结构 ≥8 模块 / ≥64 单元",
+          "ok": true,
+          "detail": "{\"understand\":16,\"demo\":16,\"todo\":16,\"spar\":16}"
+        },
+        {
+          "id": "C2",
+          "level": "P0",
+          "title": "单元理解题答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=192 dist=[48,48,48,48] max=25%"
+        },
+        {
+          "id": "C3",
+          "level": "P0",
+          "title": "模块测验答案位置均衡（四位置均出现且最高占比 ≤40%）",
+          "ok": true,
+          "detail": "n=32 dist=[8,8,8,8] max=25%"
+        },
+        {
+          "id": "C4",
+          "level": "P0",
+          "title": "全选同一字母能通过的模块测验 = 0",
+          "ok": true,
+          "detail": "最多「全选 」通过 0 个模块"
+        },
+        {
+          "id": "C5",
+          "level": "P1",
+          "title": "每题有解析且无模板残留「---」",
+          "ok": true,
+          "detail": "空解析 0 / 尾部 --- 0 / 中段 --- 0"
+        },
+        {
+          "id": "C6",
+          "level": "P2",
+          "title": "题库无重复题干/重复选项/凑字尾巴/超长选项",
+          "ok": true,
+          "detail": "重复题干 0 / 同题重复选项 0 / 凑字尾巴 0 / 超长选项 0"
+        },
+        {
+          "id": "C7",
+          "level": "P1",
+          "title": "64 单元讲义均为完整三栏（method/case/demo）",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "id": "C8",
+          "level": "P1",
+          "title": "做单元模板为专属字段（非通用空行骨架）",
+          "ok": true,
+          "detail": "通用骨架 0/16"
+        },
+        {
+          "id": "C9",
+          "level": "P1",
+          "title": "做单元 rubric ≥2 条、无重复、每条有实际内容",
+          "ok": true,
+          "detail": "共 16 个做单元"
+        },
+        {
+          "id": "C10",
+          "level": "P1",
+          "title": "陪练单元均有显式 spar 角色设定（role/persona/≥3 mustAsk）",
+          "ok": true,
+          "detail": "显式 16/16"
+        },
+        {
+          "id": "C11",
+          "level": "P1",
+          "title": "做单元交付物名/验收/任务描述齐全",
+          "ok": true,
+          "detail": "OK"
+        }
+      ],
+      "metrics": {
+        "modules": 8,
+        "units": 64,
+        "steps": {
+          "understand": 16,
+          "demo": 16,
+          "todo": 16,
+          "spar": 16
+        },
+        "unitQuizTotal": 192,
+        "moduleQuizTotal": 32,
+        "unitQuizDist": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "moduleQuizDist": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "allSameLetterPass": 0,
+        "noWhy": 0,
+        "tailDash": 0,
+        "midDash": 0,
+        "dupStem": 0,
+        "dupOpt": 0,
+        "dirtyTail": 0,
+        "longOpt": 0,
+        "todoN": 16,
+        "genericTemplate": 0,
+        "sparN": 16,
+        "sparBad": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "time": "2026-12-16T09:33:15.900Z",
+  "pass": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "A1 9 页均改为 course_auth.js 加载器（无直接课程脚本、无旧前端门控）",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "A2 加载器包含服务端鉴权 RPC 调用",
+      "ok": true,
+      "info": "8462B"
+    },
+    {
+      "name": "B1 未登录直接打开 9 门课全部被拦（不下发任何课程内容）",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C1 无邀请码账号伪造本地缓存仍被服务端拒绝（9 页均不加载内容）",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "D1 有效邀请码身份加载 dev 课：服务端下发内容、65 单元、无遮罩",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"server\",\"slug\":\"dev_deep\",\"version\":\"course_dev_deep.v9.js\",\"bytes\":1173007,\"sha256\":\"4f65d2b60c09834f2f785d370d5712732f39b6b5a859c0c0f4dfaf95a2c29dff\"},"
+    },
+    {
+      "name": "D2 有效邀请码身份加载 hr 课：64 单元正常渲染",
+      "ok": true,
+      "info": "{\"units\":64,\"gate\":false}"
+    },
+    {
+      "name": "D3 下发内容与源文件一致（bytes/sha 校验）",
+      "ok": true,
+      "info": "{\"bytes\":1173007,\"version\":\"course_dev_deep.v9.js\"}"
+    },
+    {
+      "name": "D4 服务端签发 JWT 有效期 12h（与前端会话 12h 对齐，避免 1 小时后刷新课程页被拦）",
+      "ok": true,
+      "info": "12h"
+    },
+    {
+      "name": "E1 篡改 JWT 被服务端拒绝（即使本地有有效邀请码缓存）",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":false,\"reason\":\"http-401\",\"slug\":\"dev_deep\"},\"course\":false}"
+    },
+    {
+      "name": "E2 已登录但缺少/过期登录凭证 → 提示回学习中心刷新，不加载内容",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":false,\"reason\":\"no-jwt\",\"slug\":\"dev_deep\"},\"text\":\"🔐 登录状态已过期 为保护课程内容，观看前需要向学习中心重新确认一次登录状态。\"}"
+    },
+    {
+      "name": "F1 匿名直调内容 RPC 被拒（401 permission denied）",
+      "ok": true,
+      "info": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func"
+    },
+    {
+      "name": "F2 伪造 JWT 直调内容 RPC 被拒",
+      "ok": true,
+      "info": "401 {\"code\":\"PGRST301\",\"details\":\"None of the keys was able to decode the JWT\",\"hint"
+    },
+    {
+      "name": "G1 线上公开静态课程 JS 404 检查",
+      "ok": true,
+      "info": "local 环境跳过（上线后线上复跑）"
+    },
+    {
+      "name": "L1 localhost 本地走查回退加载成功（线上不启用此分支）",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"local\",\"slug\":\"dev_deep\"},\"units\":65}"
+    },
+    {
+      "name": "H1 授权加载 dev 课无 JS 报错",
+      "ok": true,
+      "info": ""
+    }
+  ]
+}

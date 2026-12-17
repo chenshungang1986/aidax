@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测评结果管理 · 车间 AI 能力测评</title>
+<style>
+:root{--blue:#1668dc;--blue2:#0b4fa8;--ink:#12253f;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo i{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7aec,#0b4fa8);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.link{color:var(--blue);font-size:13px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 6px 24px rgba(20,50,90,.05)}
+h1{margin:0 0 6px;font-size:24px}
+h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.btn{border:0;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn:disabled{background:#b6c6da;cursor:default}
+.btn.ghost{background:#eef4fc;color:var(--blue2)}
+.btn.sm{padding:6px 13px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi b{display:block;font-size:26px;color:var(--blue2);line-height:1.2}
+.kpi span{font-size:12px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools select,.tools input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11.5px;background:#f8fafc;position:sticky;top:0}
+tr:hover td{background:#fafcff}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.p3{background:#e6f7ed;color:#0a7a43}.p2{background:#eaf2ff;color:#1a5fb4}.p1{background:#fff2e2;color:#a35d0a}.p0{background:#fdeaea;color:#b3261e}
+.tbl-wrap{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:10px}
+.hide{display:none}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#b3261e;border-radius:9px;padding:11px 14px;font-size:12.5px;margin-bottom:16px}
+.detail{position:fixed;inset:0;background:rgba(15,30,55,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.detail-in{background:#fff;border-radius:14px;padding:24px;max-width:760px;width:100%;max-height:85vh;overflow:auto}
+.x{float:right;cursor:pointer;color:var(--muted);font-size:20px;line-height:1}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><i>A</i><span>测评结果管理</span></div>
+    <a class="link" href="./index.html">← 返回测评入口</a>
+  </div>
+
+  <div class="card" id="vLogin">
+    <h1>管理员登录</h1>
+    <p class="sub">仅平台管理员可查看全部测评结果。使用 AIDAX 管理员账号登录，权限在服务端校验。</p>
+    <div id="errBox"></div>
+    <div class="field"><label>邮箱</label><input id="email" type="email" placeholder="管理员邮箱"></div>
+    <div class="field"><label>密码</label><input id="pwd" type="password" placeholder="密码"></div>
+    <button class="btn" id="login">登录并加载结果</button>
+  </div>
+
+  <div class="hide" id="vDash">
+    <div class="kpis">
+      <div class="kpi"><b id="kTotal">—</b><span>累计参与人数</span></div>
+      <div class="kpi"><b id="kL3">—</b><span>L3 熟练</span></div>
+      <div class="kpi"><b id="kL2">—</b><span>L2 应用</span></div>
+      <div class="kpi"><b id="kL1">—</b><span>L1 及以下</span></div>
+    </div>
+    <div class="card">
+      <div class="tools">
+        <h2 style="margin:0 auto 0 0">测评记录</h2>
+        <select id="fDept"><option value="">全部部门</option></select>
+        <select id="fLv"><option value="">全部等级</option><option>3</option><option>2</option><option>1</option><option>0</option></select>
+        <input id="fName" placeholder="搜索姓名/工号" style="width:150px">
+        <button class="btn ghost sm" id="csv">导出 CSV</button>
+        <button class="btn ghost sm" id="logout">退出</button>
+      </div>
+      <div id="errBox2"></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>时间</th><th>姓名</th><th>工号</th><th>部门</th><th>综合级</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>用时</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p class="sub" style="margin:12px 0 0">综合级按六项能力最低值确定；「外部影响」仅参考分不参与定级。点击「详情」查看子标签证据链。</p>
+    </div>
+  </div>
+</div>
+<div class="detail hide" id="modal"><div class="detail-in" id="modalIn"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+var URL='https://nyqiwjwzbpnepamldqto.supabase.co';
+var KEY='sb_publishable_rnBBDPdiDI5vnc9IEaTP6g_1ZyxJjHI';
+var sb=window.supabase.createClient(URL,KEY);
+var CAPS={C1:'业务理解与现场价值',C2:'生产技术与 AI 应用',C3:'数据分析与判断',C4:'流程优化与自动化',C5:'跨部门协作与改善',C6:'安全治理与风险控制'};
+var LV={0:'L0',1:'L1',2:'L2',3:'L3'};
+var ALL=[],user=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function err(box,msg){$(box).innerHTML='<div class="err">'+esc(msg)+'</div>';}
+function pill(lv){return '<span class="pill p'+(lv||0)+'">'+(LV[lv]||'—')+'</span>';}
+
+function login(){
+  var b=$('login');b.disabled=true;b.innerHTML='<span class="spin"></span>登录中…';
+  $('errBox').innerHTML='';
+  sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value}).then(function(res){
+    b.disabled=false;b.textContent='登录并加载结果';
+    if(res.error){err('errBox','登录失败：'+res.error.message);return;}
+    user=res.data.user;load();
+  }).catch(function(e){b.disabled=false;b.textContent='登录并加载结果';err('errBox','网络异常：'+e.message);});
+}
+function rpc(n,body){
+  var h={'Content-Type':'application/json','apikey':KEY};
+  if(user&&user.session)h.Authorization='Bearer '+user.session.access_token;
+  return fetch(URL+'/rest/v1/rpc/'+n,{method:'POST',headers:h,body:JSON.stringify(body||{})}).then(function(r){return r.json();});
+}
+function load(){
+  $('errBox2').innerHTML='';
+  Promise.all([rpc('bbt_admin_list',{p_limit:2000}),rpc('bbt_admin_stats',{})]).then(function(arr){
+    var list=arr[0],stats=arr[1];
+    if(list.error||list.message){err('errBox2','读取失败：'+(list.message||list.error.message)+'（该账号可能不是平台管理员）');return;}
+    if(!list.ok){err('errBox2','读取失败：'+(list.msg||'未知错误'));return;}
+    ALL=list.rows||[];
+    $('kTotal').textContent=ALL.length;
+    $('kL3').textContent=ALL.filter(function(r){return r.composite===3;}).length;
+    $('kL2').textContent=ALL.filter(function(r){return r.composite===2;}).length;
+    $('kL1').textContent=ALL.filter(function(r){return (r.composite||0)<=1;}).length;
+    var depts={};ALL.forEach(function(r){if(r.dept)depts[r.dept]=1;});
+    var sel=$('fDept'),cur=sel.value;
+    sel.innerHTML='<option value="">全部部门</option>'+Object.keys(depts).map(function(d){return '<option>'+esc(d)+'</option>';}).join('');
+    sel.value=cur;
+    render();
+    $('vLogin').classList.add('hide');$('vDash').classList.remove('hide');
+  }).catch(function(e){err('errBox2','网络异常：'+e.message);});
+}
+function filtered(){
+  var d=$('fDept').value,lv=$('fLv').value,n=$('fName').value.trim().toLowerCase();
+  return ALL.filter(function(r){
+    if(d&&r.dept!==d)return false;
+    if(lv&&String(r.composite)!==lv)return false;
+    if(n&&((r.member_name||'')+' '+(r.employee_no||'')).toLowerCase().indexOf(n)<0)return false;
+    return true;
+  });
+}
+function render(){
+  var rows=filtered();
+  $('rows').innerHTML=rows.length?rows.map(function(r,i){
+    var c=r.result&&r.result.caps||{},dur=r.duration_sec||0;
+    return '<tr><td>'+new Date(r.created_at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+'</td>'
+      +'<td>'+esc(r.member_name)+'</td><td>'+esc(r.employee_no||'—')+'</td><td>'+esc(r.dept)+'</td>'
+      +'<td>'+pill(r.composite)+'</td>'
+      +Object.keys(CAPS).map(function(k){return '<td>'+pill(c[k])+'</td>';}).join('')
+      +'<td>'+Math.floor(dur/60)+'′'+(dur%60)+'″</td>'
+      +'<td><button class="btn ghost sm" data-i="'+ALL.indexOf(r)+'">详情</button></td></tr>';
+  }).join(''):'<tr><td colspan="13" style="text-align:center;color:var(--muted);padding:30px">暂无符合条件的记录</td></tr>';
+  Array.prototype.forEach.call($('rows').querySelectorAll('button'),function(b){
+    b.onclick=function(){detail(ALL[+b.dataset.i]);};
+  });
+}
+function detail(r){
+  var c=(r.result&&r.result.caps)||{},tags=(r.result&&r.result.tags)||[];
+  $('modalIn').innerHTML='<span class="x" id="mx">×</span><h2>'+esc(r.member_name)+' · '+esc(r.dept)+'</h2>'
+   +'<p class="sub">'+new Date(r.created_at).toLocaleString('zh-CN')+' · 工号 '+esc(r.employee_no||'—')+' · 综合 '+LV[r.composite]+'</p>'
+   +'<h2>六项能力</h2><table><thead><tr><th>能力</th><th>等级</th></tr></thead><tbody>'
+   +Object.keys(CAPS).map(function(k){return '<tr><td>'+k+' '+CAPS[k]+'</td><td>'+pill(c[k])+'</td></tr>';}).join('')+'</tbody></table>'
+   +'<h2 style="margin-top:18px">子标签证据链</h2><table><thead><tr><th>子标签</th><th>题数</th><th>判定</th></tr></thead><tbody>'
+   +tags.map(function(t){return '<tr><td>'+esc(t.tag)+(t.ref?'（仅参考）':'')+'</td><td>'+t.n+'</td><td>'+pill(t.level)+'</td></tr>';}).join('')+'</tbody></table>';
+  $('modal').classList.remove('hide');
+  $('mx').onclick=function(){$('modal').classList.add('hide');};
+}
+function csv(){
+  var rows=filtered(), head=['时间','姓名','工号','部门','综合级'].concat(Object.keys(CAPS)).concat(['用时秒']);
+  var lines=[head.join(',')].concat(rows.map(function(r){
+    var c=r.result&&r.result.caps||{};
+    return [new Date(r.created_at).toLocaleString('zh-CN'),r.member_name,r.employee_no,r.dept,LV[r.composite]]
+      .concat(Object.keys(CAPS).map(function(k){return LV[c[k]]||'';})).concat([r.duration_sec||0])
+      .map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');
+  }));
+  var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='测评结果_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+function logout(){sb.auth.signOut().then(function(){user=null;ALL=[];$('vDash').classList.add('hide');$('vLogin').classList.remove('hide');});}
+
+$('login').onclick=login;
+$('logout').onclick=logout;
+$('csv').onclick=csv;
+['fDept','fLv','fName'].forEach(function(id){$(id).onchange=render;});
+$('fName').oninput=render;
+sb.auth.getSession().then(function(res){
+  if(res.data&&res.data.session){user=res.data.user;load();}
+});
+})();
+</script>
+</body>
+</html>

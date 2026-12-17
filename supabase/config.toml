@@ -1,0 +1,16 @@
+# Minimal Supabase config for Edge Function deploy
+project_id = "nyqiwjwzbpnepamldqto"
+
+[functions.draw-question]
+verify_jwt = false
+
+[functions.quiz-stats]
+verify_jwt = false
+
+# AI 陪练：前端跨源调用，不携带 Supabase 用户 JWT；服务端用 Secret + 限流把关
+[functions.aidax-chat]
+verify_jwt = false
+
+# v270 音频签名网关：音频元素不带 Supabase JWT，函数内验 HMAC 票据
+[functions.aidax-audio]
+verify_jwt = false

@@ -1,0 +1,153 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "time": "2026-12-16T16:34:32.768Z",
+  "pass": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "A0 本地 .env 读到 AIDAX_AUDIO_HMAC（仅测试端用来造过期/跨课票）",
+      "ok": true,
+      "info": "64hex"
+    },
+    {
+      "name": "A1 无票据请求网关 → 403 bad-ticket",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"bad-ticket\"}"
+    },
+    {
+      "name": "A2 伪造签名 → 403 bad-signature",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"bad-signature\"}"
+    },
+    {
+      "name": "A3 篡改票据签名 → 403 bad-signature",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"bad-signature\"}"
+    },
+    {
+      "name": "A4 签名正确但已过期（exp=now-10）→ 403 ticket-expired",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"ticket-expired\"}"
+    },
+    {
+      "name": "A5 跨课用票（hr 票请求 dev 音频）→ 403 path-not-in-slug",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"path-not-in-slug\"}"
+    },
+    {
+      "name": "A6 路径遍历 ../ → 400 bad-path",
+      "ok": true,
+      "info": "400 {\"ok\":false,\"error\":\"bad-path\"}"
+    },
+    {
+      "name": "A7 非音频扩展名 → 400 bad-path",
+      "ok": true,
+      "info": "400 {\"ok\":false,\"error\":\"bad-path\"}"
+    },
+    {
+      "name": "A8 未知 slug 的有效签名票 → 403 unknown-slug",
+      "ok": true,
+      "info": "403 {\"ok\":false,\"error\":\"unknown-slug\"}"
+    },
+    {
+      "name": "A9 未签名直连私有桶对象被拒（非 200）",
+      "ok": true,
+      "info": "400 {\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bu"
+    },
+    {
+      "name": "A10 有效票 → 302 到 Storage 签名 URL（Cache-Control: private, no-store）",
+      "ok": true,
+      "info": "302 https://nyqiwjwzbpnepamldqto.supabase.co/storage/v1/object/sign/aidax-audio/audio/hr_deep/"
+    },
+    {
+      "name": "A11 跟随签名 URL 带 Range → 206、audio/mp4、首字节为 MP4 ftyp",
+      "ok": true,
+      "info": "206 audio/mp4 bytes 0-1023/303568 ftyp"
+    },
+    {
+      "name": "A12 签名 URL 返回 CORS 允许跨域（Access-Control-Allow-Origin）",
+      "ok": true,
+      "info": "*"
+    },
+    {
+      "name": "D1 授权身份调 RPC：响应带 audio{base,ticket,exp}，base 指向网关、ticket 三段式、exp 约 6h",
+      "ok": true,
+      "info": "{\"exp\":1797460397,\"base\":\"https://nyqiwjwzbpnepamldqto.supabase.co/functions/v1/aidax-audio\",\"ticket\":\"hr_deep.1797460397.0b6cbc72ced8b5d935d20fda96806c256c71f3"
+    },
+    {
+      "name": "D2 用 RPC 下发的票据请求网关 → 302（票据与网关密钥一致）",
+      "ok": true,
+      "info": "302 https://nyqiwjwzbpnepamldqto.supabase.co/storage/v1/object/sign/aidax-audio/audi"
+    },
+    {
+      "name": "D3 匿名试看 RPC：下发受限票据（slug=hr_deep_pv，6h），试看页音频也能走网关",
+      "ok": true,
+      "info": "{\"exp\":1797460398,\"base\":\"https://nyqiwjwzbpnepamldqto.supabase.co/functions/v1/aidax-audio\",\"ticket\":\"hr_deep_pv.1797460398.d0d197e260efb9c"
+    },
+    {
+      "name": "D4 试看票据只放行第 1 单元音频（M0U1 → 302；M0U2 → 403 path-not-in-slug）",
+      "ok": true,
+      "info": "u1=302 u2=403 {\"ok\":false,\"error\":\"path-not-in-slug\"}"
+    },
+    {
+      "name": "B dev_deep 播放走签名网关（302→206、currentTime 5.0s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=42.5"
+    },
+    {
+      "name": "B mkt_deep 播放走签名网关（302→206、currentTime 5.1s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=56.5"
+    },
+    {
+      "name": "B hr_deep 播放走签名网关（302→206、currentTime 5.2s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=72.6"
+    },
+    {
+      "name": "B fde_internal 播放走签名网关（302→206、currentTime 4.4s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=59.8"
+    },
+    {
+      "name": "B finance_pm 播放走签名网关（302→206、currentTime 4.9s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=42.5"
+    },
+    {
+      "name": "B newbie_deep 播放走签名网关（302→206、currentTime 5.1s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=42.5"
+    },
+    {
+      "name": "B retail_pm 播放走签名网关（302→206、currentTime 5.2s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=42.5"
+    },
+    {
+      "name": "B auto_ai_pm 播放走签名网关（302→206、currentTime 5.5s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=6 302=6 206=6 dur=42.5"
+    },
+    {
+      "name": "B fde_deep 播放走签名网关（302→206、currentTime 5.1s、无 jsdelivr 音频、无报错）",
+      "ok": true,
+      "info": "fn=7 302=7 206=7 dur=91.9"
+    },
+    {
+      "name": "B10 9 门课全部通过网关播放",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C1 试看模式（?preview=1 未登录）：仅第 1 单元（1 个）、横幅在、受限票据走网关播放（7 次请求/302×7/206×7，无公开 CDN 音频）",
+      "ok": true,
+      "info": "{\"mode\":\"preview\",\"units\":1,\"gated\":true,\"bar\":true,\"fn\":7,\"cdn\":0,\"r302\":7,\"r206\":7,\"ct\":5.156823,\"paused\":false,\"err\":null,\"errs\":[]}"
+    },
+    {
+      "name": "C2 本地回退（localhost 默认，无 FORCE_SERVER）仍加载静态课程，不经过网关",
+      "ok": true,
+      "info": "{\"auth\":{\"ok\":true,\"mode\":\"local\",\"slug\":\"dev_deep\"},\"course\":true,\"units\":65,\"gw\":0,\"errs\":[]}"
+    }
+  ]
+}

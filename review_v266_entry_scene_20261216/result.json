@@ -1,0 +1,96 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "time": "2026-12-16T07:31:19.609Z",
+  "pass": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "A1 页面引用 app.v194.js?v=266",
+      "ok": true
+    },
+    {
+      "name": "A2 general 为隐藏中性行业「不限行业」",
+      "ok": true
+    },
+    {
+      "name": "A3 分流与深版判定函数齐备",
+      "ok": true
+    },
+    {
+      "name": "B1 非产品岗位 general 权重等于基础权重且总和 100",
+      "ok": true
+    },
+    {
+      "name": "B2 产品经理线仍按行业加权",
+      "ok": true
+    },
+    {
+      "name": "C1 dev 直接开课且行业为 general",
+      "ok": true
+    },
+    {
+      "name": "C2 mkt 直接开课且行业为 general",
+      "ok": true
+    },
+    {
+      "name": "C3 hr 直接开课且行业为 general",
+      "ok": true
+    },
+    {
+      "name": "C4 fde 直接开课并锁定 fde 通道",
+      "ok": true
+    },
+    {
+      "name": "C5 newbie 直接开课并锁定 newbie × graduate",
+      "ok": true
+    },
+    {
+      "name": "C6 财务 / 法务筹备中仍拦截",
+      "ok": true
+    },
+    {
+      "name": "D1 pm 进入 pickScene 且只渲染行业选择",
+      "ok": true
+    },
+    {
+      "name": "D2 仅金融 / 汽车 / 零售可选，其余 4 个置灰筹备中",
+      "ok": true
+    },
+    {
+      "name": "D3 未选行业时进入按钮禁用",
+      "ok": true
+    },
+    {
+      "name": "D4 点击筹备中行业 → 提示且不写入选择",
+      "ok": true
+    },
+    {
+      "name": "D5 选金融后进入金融 × PM 深版课",
+      "ok": true
+    },
+    {
+      "name": "D6 产品经理未选行业不可进入",
+      "ok": true
+    },
+    {
+      "name": "E1 行业轻课查找修复（pm×mfg → mfg_pm，pm×internet → internet_pm）",
+      "ok": true
+    },
+    {
+      "name": "E2 isDeepCourse 口径正确",
+      "ok": true
+    },
+    {
+      "name": "E3 测评路径非产品岗位默认 general",
+      "ok": true
+    },
+    {
+      "name": "E4 测评路径产品经理仍按所选行业",
+      "ok": true
+    },
+    {
+      "name": "F1 无 JS 运行时报错",
+      "ok": true
+    }
+  ]
+}

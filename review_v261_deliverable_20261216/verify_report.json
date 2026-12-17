@@ -1,0 +1,186 @@
+{
+  "ts": "2026-12-16T02:30:20.765Z",
+  "base": "http://127.0.0.1:8777",
+  "results": [
+    {
+      "name": "A0 主站引用 app.v192.js?v=261",
+      "ok": true
+    },
+    {
+      "name": "A course_hr_deep.html 引用 course_hr_deep.v4.js",
+      "ok": true
+    },
+    {
+      "name": "A course_mkt_deep.html 引用 course_mkt_deep.v8.js",
+      "ok": true
+    },
+    {
+      "name": "A course_fde_internal_deep.html 引用 course_fde_internal_deep.v253.js",
+      "ok": true
+    },
+    {
+      "name": "A course_finance_pm_deep.html 引用 course_finance_pm_deep.v193.js",
+      "ok": true
+    },
+    {
+      "name": "A course_newbie_deep.html 引用 course_newbie_deep.v194.js",
+      "ok": true
+    },
+    {
+      "name": "A course_retail_pm_deep.html 引用 course_retail_pm_deep.v193.js",
+      "ok": true
+    },
+    {
+      "name": "A course_auto_ai_pm_deep.html 引用 course_auto_ai_pm_deep.v195.js",
+      "ok": true
+    },
+    {
+      "name": "A course_fde_deep.html 引用 course_fde_deep.v28.js",
+      "ok": true
+    },
+    {
+      "name": "A course_dev_deep.html 引用 course_dev_deep.v9.js",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep B1 新版引擎就位",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep B2 未评审时「我要做」不能结算",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep B3 评审弹窗有 ≥2 条自检并带入终稿",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C1 陪练 AI 判 3 条 rubric + 2–3 条改法",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C2 评审分与结论写入学员档案",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C3 AI 评审通过后单元可结算",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C4 评审指令携带 rubric 与机器可读输出要求",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C5 改产出后旧评审失效，需重新判定",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep C6 AI 未接通时本地规则兜底仍可必修",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep D1 评审记录写回主站账号级学习档案",
+      "ok": true
+    },
+    {
+      "name": "course_newbie_deep D2 页面无 JS 报错",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep B1 新版引擎就位",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep B2 未评审时「我要做」不能结算",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep B3 评审弹窗有 ≥2 条自检并带入终稿",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C1 陪练 AI 判 3 条 rubric + 2–3 条改法",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C2 评审分与结论写入学员档案",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C3 AI 评审通过后单元可结算",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C4 评审指令携带 rubric 与机器可读输出要求",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C5 改产出后旧评审失效，需重新判定",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep C6 AI 未接通时本地规则兜底仍可必修",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep D1 评审记录写回主站账号级学习档案",
+      "ok": true
+    },
+    {
+      "name": "course_hr_deep D2 页面无 JS 报错",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep B1 新版引擎就位",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep B2 未评审时「我要做」不能结算",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep B3 评审弹窗有 ≥2 条自检并带入终稿",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C1 陪练 AI 判 3 条 rubric + 2–3 条改法",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C2 评审分与结论写入学员档案",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C3 AI 评审通过后单元可结算",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C4 评审指令携带 rubric 与机器可读输出要求",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C5 改产出后旧评审失效，需重新判定",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep C6 AI 未接通时本地规则兜底仍可必修",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep D1 评审记录写回主站账号级学习档案",
+      "ok": true
+    },
+    {
+      "name": "course_dev_deep D2 页面无 JS 报错",
+      "ok": true
+    },
+    {
+      "name": "E1 导出报告包含「交付物评审记录」与单元分数",
+      "ok": true
+    },
+    {
+      "name": "E2 主站无 JS 报错",
+      "ok": true
+    }
+  ]
+}

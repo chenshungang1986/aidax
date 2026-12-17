@@ -1,0 +1,58 @@
+{
+  "ts": "2026-12-16T03:05:34.593Z",
+  "base": "http://127.0.0.1:8777",
+  "results": [
+    {
+      "name": "A1 主站引用 app.v193.js?v=262",
+      "ok": true
+    },
+    {
+      "name": "A2 后台「分析」组出现学习看板入口",
+      "ok": true
+    },
+    {
+      "name": "A3 学员表按账号分桶聚合出 3 人",
+      "ok": true
+    },
+    {
+      "name": "A4 KPI 显示测评 / 单元完成 / 评审通过",
+      "ok": true
+    },
+    {
+      "name": "A5 学员表显示姓名、综合分与评审结论",
+      "ok": true
+    },
+    {
+      "name": "A6 课程模块汇总出现 newbie_grad_m0 与 hr_m2",
+      "ok": true
+    },
+    {
+      "name": "B1 姓名 + 状态筛选生效（只剩李四）",
+      "ok": true
+    },
+    {
+      "name": "B2 重置后恢复 3 人",
+      "ok": true
+    },
+    {
+      "name": "B3 CSV 导出含表头与学员数据",
+      "ok": true
+    },
+    {
+      "name": "B4 桌面端无 JS 报错",
+      "ok": true
+    },
+    {
+      "name": "C1 企业账号只见本企业学员（2 人）",
+      "ok": true
+    },
+    {
+      "name": "C2 390px 看板无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "C3 移动端无 JS 报错",
+      "ok": true
+    }
+  ]
+}

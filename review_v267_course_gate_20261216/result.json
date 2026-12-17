@@ -1,0 +1,58 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "time": "2026-12-16T08:36:33.181Z",
+  "pass": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "A1 9 门课页面均在 </head> 前加载 course_gate.js（且早于课程脚本）",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "B1 未登录直接打开 9 门课全部被拦并提示登录",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C1 已登录无邀请码打开 9 门课全部被拦并提示开通",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "D1 有效邀请码放行 dev 课（无遮罩、AX_GATE.ok=true）",
+      "ok": true,
+      "info": "{\"ok\":true,\"gate\":false,\"locked\":false,\"text\":\"\",\"links\":[],\"errs\":[]}"
+    },
+    {
+      "name": "D2 有效邀请码放行 finance 课",
+      "ok": true,
+      "info": "{\"ok\":true,\"gate\":false}"
+    },
+    {
+      "name": "D3 有效邀请码放行 hr 课（原门控页不回退）",
+      "ok": true,
+      "info": "{\"ok\":true,\"gate\":false}"
+    },
+    {
+      "name": "E1 过期邀请码被拦",
+      "ok": true,
+      "info": "{\"ok\":false,\"gate\":true}"
+    },
+    {
+      "name": "E2 邀请码 owner 不匹配被拦（不能借用他人激活）",
+      "ok": true,
+      "info": "{\"ok\":false,\"gate\":true}"
+    },
+    {
+      "name": "F1 管理员会话放行（不误伤后台看课）",
+      "ok": true,
+      "info": "{\"ok\":true,\"gate\":false}"
+    },
+    {
+      "name": "G1 抽检 3 页无门控相关 JS 报错",
+      "ok": true,
+      "info": "0"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "at": "2026-12-16T01:42:34.152Z",
+  "checks": [
+    {
+      "name": "A1 app.html 已引用 app.v190.js?v=259",
+      "ok": true
+    },
+    {
+      "name": "A1 测评改版函数已就位（renderNextStepCard/nextStepPlan）",
+      "ok": true
+    },
+    {
+      "name": "A2 新人权重 dev=0、7 维合计 100",
+      "ok": true
+    },
+    {
+      "name": "A2 其他岗位（金融×PM）dev 权重与合计不受影响",
+      "ok": true
+    },
+    {
+      "name": "A3 新人基础卷 6 题（6 主题各 1 题）",
+      "ok": true
+    },
+    {
+      "name": "A3 非新人（人资）基础卷仍 10 题",
+      "ok": true
+    },
+    {
+      "name": "A4 新人自适应维度 = 7（不含 dev）",
+      "ok": true
+    },
+    {
+      "name": "A4 新人首题从 L0（初阶）起步",
+      "ok": true
+    },
+    {
+      "name": "A5 新人首维作答 2 题即定级（不追问第 3 题）",
+      "ok": true
+    },
+    {
+      "name": "A6 非新人（金融×PM）仍 L1 起步、8 维含 dev",
+      "ok": true
+    },
+    {
+      "name": "B1 新人结果不含 dev 分数（未测维度不落 0 分）",
+      "ok": true
+    },
+    {
+      "name": "B1 结果页出现「接下来怎么学」三件事",
+      "ok": true
+    },
+    {
+      "name": "B1 短板模块命中 prompt/tools → M1、M2",
+      "ok": true
+    },
+    {
+      "name": "B1 4 周路径：W1=M0+M7，W2=M1+M2，W3=M3+M4，W4=M5+M6",
+      "ok": true
+    },
+    {
+      "name": "B1 「开始第一步」按钮指向最短板模块",
+      "ok": true
+    },
+    {
+      "name": "B1 dev 维度卡片显示「不测 · 了解级」而非 0%",
+      "ok": true
+    },
+    {
+      "name": "B2 目标画像卡对 dev 注明「了解级、本岗不测」，不算差 1 级",
+      "ok": true
+    },
+    {
+      "name": "B3 短板落在 M3/M4 时，该周提前到 W2（W1 仍固定 M0+M7）",
+      "ok": true
+    },
+    {
+      "name": "C1 新人学习计划为 30 天（4 周）视图",
+      "ok": true
+    },
+    {
+      "name": "C1 W1 固定为 M0+M7 且标注「第 1 周固定」",
+      "ok": true
+    },
+    {
+      "name": "C1 30 天计划无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "D 页面无 JS 报错",
+      "ok": true
+    },
+    {
+      "name": "E1 390px 结果页「接下来怎么学」卡无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "E1 移动端无 JS 报错",
+      "ok": true
+    }
+  ]
+}
