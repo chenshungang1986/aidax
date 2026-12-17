@@ -1,0 +1,25 @@
+{
+  "url": "https://api.github.com/repos/chenshungang1986/aidax/pages",
+  "status": "built",
+  "cname": "aidax.cn",
+  "custom_404": false,
+  "html_url": "http://aidax.cn/",
+  "build_type": "legacy",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_certificate": {
+    "state": "approved",
+    "description": "The certificate has been approved.",
+    "domains": [
+      "aidax.cn",
+      "www.aidax.cn"
+    ],
+    "expires_at": "2027-03-07"
+  },
+  "https_enforced": false
+}
