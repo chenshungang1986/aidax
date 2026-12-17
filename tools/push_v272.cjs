@@ -68,7 +68,6 @@ function api(ep, method = 'GET', body = null) {
     let sha = null;
     const r0 = await api(`/repos/${REPO}/contents/${encodeURI(local)}?ref=${BRANCH}`);
     if (r0.status === 200) sha = r0.data.sha;
-    if (ONLY_REPORT && r0.status !== 200) { console.log('SKIP(report not on remote) ' + local); continue; }
     const body = { message, content: buf.toString('base64'), branch: BRANCH };
     if (sha) body.sha = sha;
     const r = await api(`/repos/${REPO}/contents/${encodeURI(local)}`, 'PUT', body);
