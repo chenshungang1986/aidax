@@ -1,0 +1,98 @@
+{
+  "base": "http://127.0.0.1:8777",
+  "at": "2026-12-17T01:44:28.545Z",
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "name": "A1 app.html 已切到 app.v197.js?v=272（主 + 兜底 2 处）",
+      "ok": true,
+      "info": "app.v197.js?v=272,app.v197.js?v=272"
+    },
+    {
+      "name": "A2 app.v197.js 含 trackConv + 5 个结果页事件 + 转化漏斗后台页",
+      "ok": true,
+      "info": "958890B"
+    },
+    {
+      "name": "A3 9 个课程页均引用 course_auth 加载器（v272+）",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "A4 当前课程加载器(course_auth.v272.js?v=272) 含试看埋点 preview_view / preview_redeem_click / preview_price_click → conv_events",
+      "ok": true,
+      "info": "16285B"
+    },
+    {
+      "name": "A5 conv_events 匿名可写（201）且匿名不可读（401/403 或空）",
+      "ok": true,
+      "info": "insert=201 select=401"
+    },
+    {
+      "name": "B1 结果页④曝光写入 result_view（role/industry/qa 标记），重复 render 不重复计数",
+      "ok": true,
+      "info": "{\"id\":\"c_mxqwc4hurjzdvf\",\"ts\":1797471861186,\"ev\":\"result_view\",\"role\":\"hr\",\"industry\":\"general\",\"src\":\"result\",\"qa\":1}"
+    },
+    {
+      "name": "B2 四个入口均挂 trackConv 点击埋点（试看/邀请码/价格/客服）",
+      "ok": true,
+      "info": "{\"rsp-preview-btn\":\"trackConv('preview_click',{page:'course_hr_deep.html',role:'hr',industry:'general'})\",\"rsp-redeem-btn\":\"trackConv('redeem_click',{role:'hr',industry:'general'});S.openRedeemModal()"
+    },
+    {
+      "name": "B3 点「输入邀请码开通」：弹出邀请码输入框 + 记录 redeem_click",
+      "ok": true,
+      "info": "{\"modal\":true,\"evs\":1}"
+    },
+    {
+      "name": "B4 点试看：新页 ?preview=1 渲染（mode=preview）+ 横幅带 id 入口",
+      "ok": true,
+      "info": "{\"url\":\"/course_hr_deep.html?preview=1\",\"mode\":\"preview\"}"
+    },
+    {
+      "name": "B5 试看点击 preview_click 与试看页到达 preview_view(slug=hr_deep) 均落本地埋点",
+      "ok": true,
+      "info": "{\"click\":1,\"view\":1}"
+    },
+    {
+      "name": "B6 试看横幅「输入邀请码开通」「查看价格」点击分别记录 preview_redeem_click / preview_price_click",
+      "ok": true,
+      "info": "{\"redeem\":1,\"price\":1}"
+    },
+    {
+      "name": "B7 结果页与试看页无 JS 报错",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C1 管理后台「分析」组出现「转化漏斗」（企业管理员不可见）",
+      "ok": true,
+      "info": "[\"分析:行业分析|企业分析|测评分析|学习看板|转化漏斗\"]"
+    },
+    {
+      "name": "C2 漏斗 KPI 聚合正确（曝光 4 / 试看 2 点击率 50% / 到达 2 到达率 100% / 邀请码 2 / 价格 2 / 客服 1）",
+      "ok": true,
+      "info": "4 结果页曝光 || 2 试看点击 · 点击率 50% || 2 试看页到达 · 到达率 100% || 2 邀请码点击 · 结果页 1 / 试看页 1 || 2 价格点击 · 结果页 1 / 试看页 1 || 1 客服点击"
+    },
+    {
+      "name": "C3 按天明细 + 按角色/行业分布渲染",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "name": "C4 导出事件 CSV（表头 + 13 条事件行）",
+      "ok": true,
+      "info": "{\"name\":\"结果页转化漏斗_2026-12-17.csv\",\"lines\":14}"
+    },
+    {
+      "name": "C5 无云端 JWT 时给出登录提示；企业管理员直接调用被拒",
+      "ok": true,
+      "info": "{\"err\":\"需要管理员登录（云端 JWT）后读取线上事件\",\"entOnlyAdmin\":true}"
+    },
+    {
+      "name": "C6 转化漏斗页无 JS 报错",
+      "ok": true,
+      "info": ""
+    }
+  ]
+}
