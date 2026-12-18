@@ -52,5 +52,8 @@
 - 前端：`app.html` 改回 `./js/app.v199.js?v=274`、9 课程页改回 `course_auth.v274.js?v=274`（旧文件均在）；
 - 数据库：`node scripts/apply_renew_token_v275.cjs` 前的定义在 `scripts/apply_renew_token_v274.cjs`，重跑即可回滚到 30 天 / 无绝对上限。
 
-## 五、线上验证
-（待部署后填写）
+## 五、线上验证（2026-12-18 11:51 生效后实测）
+- `AIDAX_BASE=https://aidax.cn node tests/verify_v275_session_long.cjs` → **15/15**（含 B1 过期 40 天可续、B3 91 天拒、B4 181 天拒、C1 手机 40 天过期凭证打开自动续期、C3 镜像 Cookie 90.0 天、C5 课程页过期 40 天续期后正常鉴权）；
+- 线上回归：v274 14/14、v273 13/13、v268 16/16、v272 18/18、v269 24/24；
+- 线上 `app.html` 两处 `app.v200.js?v=275`、9 课程页 `course_auth.v275.js?v=275`；`js/app.v200.js` / `js/course_auth.v275.js` 线上 200。
+- 数据库：`aidax_renew_token` 线上定义已是 90 天窗口 + 180 天绝对上限（`--check` OK）。
