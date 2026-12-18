@@ -50,19 +50,23 @@ async function rpc(name, body, bearer) {
 (async () => {
   // ===== A. 静态 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 切到 app.v199.js?v=274（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v199\.js\?v=274/g) || []).length === 2 && !/app\.v198\.js\?v=273/.test(appHtml), (appHtml.match(/app\.v19\d\.js\?v=\d+/g) || []).join(','));
-  const appSrc = (await get(BASE + '/js/app.v199.js?t=' + Date.now())).body || '';
+  const _am = /\.\/js\/(app\.v\d+\.js)\?v=(\d+)/.exec(appHtml) || [];
+  ck('A1 app.html 主脚本引用一致且 >= v274（主 + 兜底 2 处）', _am.length > 0 && Number(_am[2]) >= 274 && (appHtml.match(new RegExp('\\./js/' + _am[1].replace(/\./g, '\\.') + '\\?v=' + _am[2], 'g')) || []).length === 2 && !/app\.v198\.js\?v=273/.test(appHtml), (appHtml.match(/app\.v\d+\.js\?v=\d+/g) || []).join(','));
+  const appSrc = (await get(BASE + '/js/' + (_am[1] || 'app.v199.js') + '?t=' + Date.now())).body || '';
   ck('A2 app.v199.js 含 Cookie 镜像 + 续期入口 + 定时/切前台续期 + 登出清理', /__aidaxMirror/.test(appSrc) && /S\.renewCloudToken = function/.test(appSrc) && /S\.ensureFreshToken = function/.test(appSrc) && /aidax_renew_token/.test(appSrc) && /visibilitychange/.test(appSrc) && /aidax_cloud_jwt/.test(appSrc.slice(appSrc.indexOf('S.logout = function'), appSrc.indexOf('S.logout = function') + 900)) && /__aidaxMirror && window\.__aidaxMirror\.clear/.test(appSrc), appSrc.length + 'B');
 
   let pagesOk = true; const badPages = [];
   for (const pg of COURSES) {
     const h = (await get(BASE + '/' + pg + '?t=' + Date.now())).body || '';
-    const ok = /js\/course_auth\.v274\.js\?v=274/.test(h) && /aidax_cloud_jwt/.test(h) && /退出登录<\/button>/.test(h) && /aidax_m=; path=\//.test(h);
+    const _lm = /js\/(course_auth\.v\d+\.js)\?v=(\d+)/.exec(h);
+    const ok = !!_lm && Number(_lm[2]) >= 274 && /aidax_cloud_jwt/.test(h) && /退出登录<\/button>/.test(h) && /aidax_m=; path=\//.test(h);
     if (!ok) { pagesOk = false; badPages.push(pg); }
   }
   ck('A3 9 个课程页换成 course_auth.v274 且 lcLogout 清凭证/镜像、按钮写「退出登录」', pagesOk, badPages.join(','));
 
-  const loaderSrc = (await get(BASE + '/js/course_auth.v274.js?t=' + Date.now())).body || '';
+  const _lh = (await get(BASE + '/' + COURSES[0] + '?t=' + Date.now())).body || '';
+  const _lfn = (/js\/(course_auth\.v\d+\.js)\?v=\d+/.exec(_lh) || [])[1] || 'course_auth.v274.js';
+  const loaderSrc = (await get(BASE + '/js/' + _lfn + '?t=' + Date.now())).body || '';
   ck('A4 course_auth.v274.js 含同步续期 + 镜像 Cookie 恢复 + 游客重签', /aidax_renew_token/.test(loaderSrc) && /cookieMirror/.test(loaderSrc) && /mint_token/.test(loaderSrc) && /jwtExpMs/.test(loaderSrc), loaderSrc.length + 'B');
 
   // ===== B. 续期 RPC =====
