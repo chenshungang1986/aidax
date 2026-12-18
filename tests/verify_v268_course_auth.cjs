@@ -148,8 +148,12 @@ async function openPage(browser, cfg, seed, shot) {
     const tampered = fix.jwt.slice(0, -4) + 'AAAA';
     const e1 = await openPage(b, COURSES[0], { session: fix.session, jwt: tampered, redeem: fix.redeem }, null);
     ck('E1 篡改 JWT 被服务端拒绝（即使本地有有效邀请码缓存）', e1.auth && e1.auth.ok === false && e1.gate && !e1.course && /^http-4/.test(e1.auth.reason || ''), JSON.stringify({ auth: e1.auth, course: e1.course }));
-    const e2 = await openPage(b, COURSES[0], { session: fix.session, jwt: '', redeem: fix.redeem }, null);
-    ck('E2 已登录但缺少/过期登录凭证 → 提示回学习中心刷新，不加载内容', e2.auth && e2.auth.ok === false && e2.auth.reason === 'no-jwt' && e2.gate && !e2.course && /登录状态已过期/.test(e2.text), JSON.stringify({ auth: e2.auth, text: e2.text.slice(0, 40) }));
+    // v274：注册/企业账号缺凭证无法无密码重签 → 仍判过期；游客缺凭证可同步重签（E2b）
+    const e2sess = Object.assign({}, fix.session, { loginType: 'user', loginId: 'u_expired_v268' });
+    const e2 = await openPage(b, COURSES[0], { session: e2sess, jwt: '', redeem: fix.redeem }, null);
+    ck('E2 已登录但缺少/过期登录凭证（注册账号，无法自动续期）→ 提示登录已过期，不加载内容', e2.auth && e2.auth.ok === false && e2.auth.reason === 'no-jwt' && e2.gate && !e2.course && /登录状态已过期/.test(e2.text), JSON.stringify({ auth: e2.auth, text: e2.text.slice(0, 40) }));
+    const e2b = await openPage(b, COURSES[0], { session: fix.session, jwt: '', redeem: fix.redeem }, null);
+    ck('E2b v274 游客会话缺凭证 → 同步无密码重签并正常加载内容（不再被过期拦下）', e2b.auth && e2b.auth.ok === true && e2b.auth.mode === 'server' && e2b.course && !e2b.gate, JSON.stringify({ auth: e2b.auth, gate: e2b.gate }).slice(0, 160));
 
     // F. 直接匿名调 RPC → 401；伪造 JWT → 401
     const f1 = await postJson(SB + '/rest/v1/rpc/aidax_course_content', { p_slug: 'dev_deep' }, { apikey: ANON, Authorization: 'Bearer ' + ANON });
