@@ -40,7 +40,7 @@ const initScript = () => {
 
     /* ---------- A1 页面引用 v191（v260 修回查歧义） ---------- */
     const a1 = await p.evaluate(() => ({ src: (document.querySelector('script[src*="app.v"]') || {}).src || '', hasNext: typeof renderNextStepCard === 'function', hasPlan: typeof nextStepPlan === 'function' }));
-    ck('A1 app.html 已引用 app.v192.js?v=261', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69|72|73)/.test(a1.src), a1.src);
+    ck('A1 app.html 已引用 app.v192.js?v=261', /app\.v19[0-9]\.js\?v=2(60|61|62|66|68|69|72|73|74)/.test(a1.src), a1.src);
     ck('A1 测评改版函数已就位（renderNextStepCard/nextStepPlan）', a1.hasNext && a1.hasPlan, JSON.stringify(a1));
 
     /* ---------- A2 权重：graduate dev=0，其余岗位不变 ---------- */
