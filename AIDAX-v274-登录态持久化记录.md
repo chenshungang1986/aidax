@@ -57,7 +57,7 @@
   - `verify_v273_learn_report` 13/13、`verify_v272_conv_tracking` 18/18、`verify_v269_result_conversion` 25/25、`verify_v268_course_auth` **16/16**、`verify_v270_audio_gate` 29/29（均为本地 8777）。
   - v268 的 E2 按 v274 新语义调整：注册/企业缺凭证仍判过期；新增 E2b 验证游客缺凭证同步重签后正常加载（内容字节/sha 一致）。
   - 7 个老回归的版本号正则补 `74`。
-- **线上验证**：部署后 `AIDAX_BASE=https://aidax.cn node tests/verify_v274_login_persist.cjs` + 回归 v273/v272/v269/v268 再跑。
+- **线上验证（2026-12-18 11:33 生效后实测）**：`AIDAX_BASE=https://aidax.cn node tests/verify_v274_login_persist.cjs` → **14/14**；线上回归 v273 13/13、v268 16/16、v272 18/18、v269 24/24；`app.html` 两处 `app.v199.js?v=274`、9 课程页 `course_auth.v274.js?v=274`，`js/app.v199.js` / `js/course_auth.v274.js` 线上 200。
 
 ## 四、回滚
 
