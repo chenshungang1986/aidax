@@ -569,7 +569,7 @@
 
 <!-- v165：主脚本外置到 CDN（GitHub Pages 国内只有 30–60KB/s，jsDelivr 约 600KB/s 且 gzip） -->
 <!-- v243 缓冲体验同步：右上角小角标 + 6 秒卡顿自动换线/降级；用新脚本文件破 Pages 缓存 -->
-<script src="./js/course_auth.v272.js?v=272" data-slug="newbie_deep" data-src="./js/course_newbie_deep.v194.js"></script>
+<script src="./js/course_auth.v274.js?v=274" data-slug="newbie_deep" data-src="./js/course_newbie_deep.v194.js"></script>
 
 
 
@@ -758,7 +758,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
     /* 底部出口 */
     h+='<div class="lc-foot"><a class="lc-btn" href="app.html">学习地图 / 我的记录</a>'
       +'<button class="lc-btn pri" onclick="lcNext()">继续学习</button>'
-      +(logged?'<button class="lc-btn danger" onclick="lcLogout()" title="退出登录">退出</button>':'')+'</div>';
+      +(logged?'<button class="lc-btn danger" onclick="lcLogout()" title="退出登录">退出登录</button>':'')+'</div>';
     return h;
   }
 
@@ -783,8 +783,9 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
     else { lcClose(); try{ if(typeof toast==='function') toast('这门课的单元都完成了'); }catch(e){} }
   };
   window.lcLogout=function(){
-    if(!confirm('退出后学习进度仍留在这台设备上，但下次要重新登录。确定退出？')) return;
-    try{ localStorage.removeItem('ai_training_session'); }catch(e){}
+    if(!confirm('退出登录后，下次打开需重新登录；学习进度仍留在这台设备上。确定退出登录？')) return;
+    try{ localStorage.removeItem('ai_training_session'); localStorage.removeItem('aidax_cloud_jwt'); localStorage.removeItem('aidax_cloud_jwt_at'); }catch(e){}
+    try{ document.cookie='aidax_m=; path=/; max-age=0'+(location.protocol==='https:'?'; Secure':''); }catch(e){}
     location.href='app.html';
   };
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') lcClose(); });
