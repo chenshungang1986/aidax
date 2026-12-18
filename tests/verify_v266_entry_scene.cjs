@@ -47,7 +47,7 @@ const initScript = () => {
         }
       };
     });
-    ck('A1 页面引用 app.v194.js?v=266', /app\.v19[0-9]\.js\?v=2(66|68|69|72|73|74)/.test(a.src), a.src);
+    ck('A1 页面引用 app.v194.js?v=266', /app\.v(?:19|20)[0-9]\.js\?v=2(66|68|69|72|73|74|75)/.test(a.src), a.src);
     ck('A2 general 为隐藏中性行业「不限行业」', a.hasGeneral && a.visible === -1 && a.label === '不限行业', JSON.stringify({ hasGeneral: a.hasGeneral, visible: a.visible, label: a.label }));
     ck('A3 分流与深版判定函数齐备', a.flags.entryCourseOf && a.flags.defaultIndustryForRole && a.flags.isDeepCourse, JSON.stringify(a.flags));
 
