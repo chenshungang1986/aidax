@@ -58,9 +58,11 @@ function seedAdmin(role) {
 
   // ===== A. 静态 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 已切到 app.v198.js?v=273（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v198\.js\?v=273/g) || []).length === 2 && !/app\.v197\.js/.test(appHtml), (appHtml.match(/app\.v19\d\.js\?v=\d+/g) || []).join(','));
-  const appSrc = (await get(BASE + '/js/app.v198.js?t=' + Date.now())).body || '';
-  ck('A2 app.v198.js 含学员报告函数 + 看板报告按钮 + A4 打印样式', /function learnReportHtml\(/.test(appSrc) && /S\.learnReport = function/.test(appSrc) && /data-action=\\?"learnReport\\?"/.test(appSrc) && /@media print/.test(appSrc) && /@page\{size:A4;margin:12mm\}/.test(appSrc) && /<th>学习报告<\/th>/.test(appSrc), appSrc.length + 'B');
+  const _am = /\.\/js\/(app\.v\d+\.js)\?v=(\d+)/.exec(appHtml) || [];
+  const _appFile = _am[1] || 'app.v198.js', _appVer = _am[2] || '273';
+  ck('A1 app.html 主脚本引用一致（主 + 兜底 2 处）', _am.length > 0 && (appHtml.match(new RegExp('\\./js/' + _appFile.replace(/\./g, '\\.') + '\\?v=' + _appVer, 'g')) || []).length === 2 && !/app\.v197\.js/.test(appHtml), _appFile + '?v=' + _appVer + ' | ' + (appHtml.match(/app\.v19\d\.js\?v=\d+/g) || []).join(','));
+  const appSrc = (await get(BASE + '/js/' + _appFile + '?t=' + Date.now())).body || '';
+  ck(_appFile + ' 含学员报告函数 + 看板报告按钮 + A4 打印样式', /function learnReportHtml\(/.test(appSrc) && /S\.learnReport = function/.test(appSrc) && /data-action=\\?"learnReport\\?"/.test(appSrc) && /@media print/.test(appSrc) && /@page\{size:A4;margin:12mm\}/.test(appSrc) && /<th>学习报告<\/th>/.test(appSrc), appSrc.length + 'B');
 
   const b = await chromium.launch({ headless: true, executablePath: CHROME });
   try {
