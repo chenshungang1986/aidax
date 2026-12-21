@@ -22,7 +22,8 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 const SB = 'https://nyqiwjwzbpnepamldqto.supabase.co';
 const ANON = 'sb_publishable_rnBBDPdiDI5vnc9IEaTP6g_1ZyxJjHI';
 const COURSES = ['course_dev_deep.html', 'course_mkt_deep.html', 'course_hr_deep.html', 'course_fde_internal_deep.html',
-  'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html'];
+  'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html',
+  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html'];
 const results = [];
 function ck(name, ok, info) {
   results.push({ name, ok: !!ok, info: info === undefined ? '' : String(info).slice(0, 400) });
@@ -60,20 +61,23 @@ function dbUrl() {
 (async () => {
   // ===== A. 静态 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 切到 app.v200.js?v=275（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v200\.js\?v=275/g) || []).length === 2 && !/app\.v199\.js\?v=274/.test(appHtml), (appHtml.match(/app\.v\d+\.js\?v=\d+/g) || []).join(','));
-  const appSrc = (await get(BASE + '/js/app.v200.js?t=' + Date.now())).body || '';
-  ck('A2 app.v200.js：镜像 Cookie 90 天 + 续期/镜像/登出清理仍在', /90 \* 86400 \* 1000/.test(appSrc) && /max-age=' \+ \(90 \* 86400\)/.test(appSrc) && /S\.renewCloudToken = function/.test(appSrc) && /aidax_renew_token/.test(appSrc) && /__aidaxMirror && window\.__aidaxMirror\.clear/.test(appSrc), appSrc.length + 'B');
+  const _am = /\.\/js\/(app\.v\d+\.js)\?v=(\d+)/.exec(appHtml) || [];
+  ck('A1 app.html 主脚本引用一致且 >= v275（主 + 兜底 2 处）', _am.length > 0 && Number(_am[2]) >= 275 && (appHtml.match(new RegExp('\\./js/' + _am[1].replace(/\./g, '\\.') + '\\?v=' + _am[2], 'g')) || []).length === 2 && !/app\.v199\.js\?v=274/.test(appHtml), (appHtml.match(/app\.v\d+\.js\?v=\d+/g) || []).join(','));
+  const appSrc = (await get(BASE + '/js/' + (_am[1] || 'app.v200.js') + '?t=' + Date.now())).body || '';
+  ck('A2 主站脚本（' + (_am[1] || 'app.v200.js') + '）：镜像 Cookie 90 天 + 续期/镜像/登出清理仍在', /90 \* 86400 \* 1000/.test(appSrc) && /max-age=' \+ \(90 \* 86400\)/.test(appSrc) && /S\.renewCloudToken = function/.test(appSrc) && /aidax_renew_token/.test(appSrc) && /__aidaxMirror && window\.__aidaxMirror\.clear/.test(appSrc), appSrc.length + 'B');
 
-  let pagesOk = true; const badPages = [];
+  let pagesOk = true; const badPages = []; let loaderFile = 'course_auth.v275.js';
   for (const pg of COURSES) {
     const h = (await get(BASE + '/' + pg + '?t=' + Date.now())).body || '';
-    const ok = /js\/course_auth\.v275\.js\?v=275/.test(h) && /aidax_cloud_jwt/.test(h) && /退出登录<\/button>/.test(h) && /aidax_m=; path=\//.test(h);
+    const lm = /js\/(course_auth\.v(\d+)\.js)\?v=(\d+)/.exec(h) || [];
+    if (Number(lm[3]) >= 275) loaderFile = lm[1] || loaderFile;
+    const ok = Number(lm[3]) >= 275 && /aidax_cloud_jwt/.test(h) && /退出登录<\/button>/.test(h) && /aidax_m=; path=\//.test(h);
     if (!ok) { pagesOk = false; badPages.push(pg); }
   }
-  ck('A3 9 个课程页切到 course_auth.v275.js?v=275（退出登录/镜像清理保留）', pagesOk, badPages.join(','));
+  ck('A3 11 个课程页切到 course_auth >= v275（退出登录/镜像清理保留）', pagesOk, badPages.join(','));
 
-  const loaderSrc = (await get(BASE + '/js/course_auth.v275.js?t=' + Date.now())).body || '';
-  ck('A4 course_auth.v275.js：镜像 Cookie 90 天 + 同步续期 + 镜像恢复 + 游客重签', /90 \* 86400 \* 1000/.test(loaderSrc) && /max-age=' \+ \(90 \* 86400\)/.test(loaderSrc) && /aidax_renew_token/.test(loaderSrc) && /cookieMirror/.test(loaderSrc) && /mint_token/.test(loaderSrc), loaderSrc.length + 'B');
+  const loaderSrc = (await get(BASE + '/js/' + loaderFile + '?t=' + Date.now())).body || '';
+  ck('A4 ' + loaderFile + '：镜像 Cookie 90 天 + 同步续期 + 镜像恢复 + 游客重签', /90 \* 86400 \* 1000/.test(loaderSrc) && /max-age=' \+ \(90 \* 86400\)/.test(loaderSrc) && /aidax_renew_token/.test(loaderSrc) && /cookieMirror/.test(loaderSrc) && /mint_token/.test(loaderSrc), loaderSrc.length + 'B');
 
   // ===== B. 续期 RPC 窗口 =====
   const c = new Client({ connectionString: dbUrl(), ssl: { rejectUnauthorized: false } });
