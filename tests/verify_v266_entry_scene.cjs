@@ -47,7 +47,7 @@ const initScript = () => {
         }
       };
     });
-    ck('A1 页面引用 app.v194.js?v=266', /app\.v(?:19|20)[0-9]\.js\?v=2(66|68|69|72|73|74|75)/.test(a.src), a.src);
+    ck('A1 页面引用 app.v194.js?v=266', /app\.v(?:19|20)[0-9]\.js\?v=2(66|68|69|72|73|74|75|76)/.test(a.src), a.src);
     ck('A2 general 为隐藏中性行业「不限行业」', a.hasGeneral && a.visible === -1 && a.label === '不限行业', JSON.stringify({ hasGeneral: a.hasGeneral, visible: a.visible, label: a.label }));
     ck('A3 分流与深版判定函数齐备', a.flags.entryCourseOf && a.flags.defaultIndustryForRole && a.flags.isDeepCourse, JSON.stringify(a.flags));
 
@@ -104,12 +104,12 @@ const initScript = () => {
       return { flow: S._flow, total: chips.length, enabled, disabled, hasPos, disabledBtn: !!(btn && btn.disabled), text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 400) };
     });
     ck('D1 pm 进入 pickScene 且只渲染行业选择', pmScene.flow === 'pickScene' && pmScene.hasPos === 0 && pmScene.total === 7, JSON.stringify({ flow: pmScene.flow, hasPos: pmScene.hasPos, total: pmScene.total }));
-    ck('D2 仅金融 / 汽车 / 零售可选，其余 4 个置灰筹备中', JSON.stringify(pmScene.enabled) === JSON.stringify(['finance', 'auto', 'retail']) && pmScene.disabled.length === 4, JSON.stringify({ enabled: pmScene.enabled, disabled: pmScene.disabled }));
+    ck('D2 金融 / 汽车 / 零售 / 制造 / 互联网可选，其余 2 个置灰筹备中', JSON.stringify(pmScene.enabled) === JSON.stringify(['finance', 'auto', 'mfg', 'internet', 'retail']) && pmScene.disabled.length === 2, JSON.stringify({ enabled: pmScene.enabled, disabled: pmScene.disabled }));
     ck('D3 未选行业时进入按钮禁用', pmScene.disabledBtn === true, String(pmScene.disabledBtn));
 
     const pmReject = await p.evaluate(() => {
       const t = []; const ost = window.showToast; window.showToast = m => { t.push(m); };
-      const off = document.querySelector('[data-action="entryInd"].off[data-id="mfg"]');
+      const off = document.querySelector('[data-action="entryInd"].off[data-id="mega"]');
       if (off) off.click();
       window.showToast = ost;
       return { toasts: t, ind: S._entryIndustry, flow: S._flow };
@@ -128,6 +128,24 @@ const initScript = () => {
       return r;
     });
     ck('D5 选金融后进入金融 × PM 深版课', pmEnter.chosen === 'finance' && pmEnter.role === 'pm' && pmEnter.ind === 'finance' && (pmEnter.opened[0] || '').indexOf('course_finance_pm_deep.html') === 0, JSON.stringify(pmEnter));
+
+    const pmDeep = await p.evaluate(() => {
+      const ow = window.open; const opened = []; window.open = u => { opened.push(u); return null; };
+      const orig = S.canOpenCourse; S.canOpenCourse = () => true;
+      const out = {};
+      for (const ind of ['mfg', 'internet']) {
+        opened.length = 0;
+        S._entryCourse = 'pm'; S._entryPosition = 'pm'; S._entryIndustry = null;
+        S._flow = 'pickScene'; render();
+        const chip = document.querySelector('[data-action="entryInd"][data-id="' + ind + '"]');
+        if (chip) chip.click();
+        S.entryEnterCourse();
+        out[ind] = { ind: S.industry, opened: opened.slice() };
+      }
+      S.canOpenCourse = orig; window.open = ow;
+      return out;
+    });
+    ck('D5b 选制造/互联网后分别进入两门新深版课', (pmDeep.mfg.opened[0] || '').indexOf('course_mfg_pm_deep.html') === 0 && (pmDeep.internet.opened[0] || '').indexOf('course_internet_pm_deep.html') === 0, JSON.stringify(pmDeep));
 
     const pmNoInd = await p.evaluate(() => {
       const ow = window.open; const opened = []; window.open = u => { opened.push(u); return null; };
@@ -154,8 +172,8 @@ const initScript = () => {
         }
       };
     });
-    ck('E1 行业轻课查找修复（pm×mfg → mfg_pm，pm×internet → internet_pm）', look.mfgFirst === 'mfg_pm1' && look.netFirst === 'internet_pm1', JSON.stringify({ mfgFirst: look.mfgFirst, netFirst: look.netFirst }));
-    ck('E2 isDeepCourse 口径正确', look.d.hrGen && look.d.devGen && look.d.pmFin && !look.d.pmMfg && look.d.newbie && look.d.fde, JSON.stringify(look.d));
+    ck('E1 产品经理行业课查找（pm×mfg → mfg_pm_m0，pm×internet → internet_pm_m0 深版卡）', look.mfgFirst === 'mfg_pm_m0' && look.netFirst === 'internet_pm_m0', JSON.stringify({ mfgFirst: look.mfgFirst, netFirst: look.netFirst }));
+    ck('E2 isDeepCourse 口径正确', look.d.hrGen && look.d.devGen && look.d.pmFin && look.d.pmMfg && look.d.newbie && look.d.fde, JSON.stringify(look.d));
 
     const quizPath = await p.evaluate(() => {
       const orig = S.startQuiz; S.startQuiz = () => {};
