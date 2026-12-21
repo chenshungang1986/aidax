@@ -46,7 +46,9 @@ const FILES = [
   ['tests/verify_v261_deliverable_review.cjs', 'v261 回归版本正则兼容 76'],
   ['tests/verify_v260_quiz_source.cjs', 'v260 回归版本正则兼容 76'],
   ['tests/verify_v259_assessment.cjs', 'v259 回归版本正则兼容 76'],
-  ['AIDAX-v276-制造互联网PM深版课上线记录.md', 'v276 记录：灌库/试看/入口/验证/回滚'],
+  ['AIDAX-v276-制造互联网PM深版课上线记录.md', 'v276 记录：灌库/试看/入口/验证/回滚 + 线上核验结果'],
+  ['AIDAX-制造PM与互联网PM-深版课开工方案-20261217.md', '开工方案状态更新：B0–B5 完成，仅 B6 待拍板'],
+  ['review_v276_pm_walkthrough_online/walkthrough_report.json', 'v276 线上走查明细：mfg_pm / internet_pm 各 19/19'],
   ['tools/push_v276.cjs', 'v276 推送脚本']
 ];
 function api(ep, method = 'GET', body = null) {
