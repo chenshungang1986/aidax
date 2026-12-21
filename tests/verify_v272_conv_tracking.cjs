@@ -48,7 +48,7 @@ const ADMIN_SESSION = () => ({ user: '管理员', name: '管理员', role: 'admi
 
   // ===== A. 静态 + 接口权限 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 已切到 v272+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(72|73|74|75)/g) || []).length === 2 && !/app\.v196\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
+  ck('A1 app.html 已切到 v272+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(72|73|74|75|76)/g) || []).length === 2 && !/app\.v196\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
   const appRef = /\.\/js\/(app\.v\d+\.js)\?v=\d+/.exec(appHtml) || [null, 'app.v197.js'];
   const appSrc = (await get(BASE + '/js/' + appRef[1] + '?t=' + Date.now())).body || '';
   ck('A2 ' + appRef[1] + ' 含 trackConv + 5 个结果页事件 + 转化漏斗后台页', /function trackConv\(/.test(appSrc) && /result_view/.test(appSrc) && /preview_click/.test(appSrc) && /redeem_click/.test(appSrc) && /price_click/.test(appSrc) && /contact_click/.test(appSrc) && /function renderAdminConv\(/.test(appSrc) && /\['conv','转化漏斗'\]/.test(appSrc), appSrc.length + 'B');
