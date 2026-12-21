@@ -67,25 +67,27 @@ GRANT EXECUTE ON FUNCTION public.aidax_course_preview(text) TO anon, authenticat
   try {
     const rows = (await c.query('select slug, preview_content from public.course_payloads order by slug')).rows;
     const plan = [];
+    const planAudio = [];
     for (const r of rows) {
       const set = new Set(); let m; AUDIO_RE.lastIndex = 0;
       while ((m = AUDIO_RE.exec(r.preview_content || ''))) set.add(m[1]);
-      plan.push({ slug: r.slug, pv: r.slug + '_pv', files: [...set].sort() });
+      const p = { slug: r.slug, pv: r.slug + '_pv', files: [...set].sort() };
+      plan.push(p);
+      if (p.files.length) planAudio.push(p);
     }
     console.log('preview audio files per course:');
-    for (const p of plan) console.log(' ', p.pv.padEnd(18), p.files.length, p.files.slice(0, 2).join(', ') + (p.files.length > 2 ? ' …' : ''));
+    for (const p of plan) console.log(' ', p.pv.padEnd(18), p.files.length, p.files.length ? p.files.slice(0, 2).join(', ') + (p.files.length > 2 ? ' …' : '') : '(无配音，跳过)');
     if (check) {
       const cnt = (await c.query("select slug, count(*)::int n from public.course_audio_prefixes where slug like '%\\_pv' group by slug order by slug")).rows;
       console.log('db _pv prefix rows:', cnt.length, 'slugs,', cnt.reduce((a, x) => a + x.n, 0), 'rows');
       const fn = (await c.query("select pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='aidax_course_preview'")).rows[0].d;
       console.log('rpc has audio ticket:', /_pv\./.test(fn) && /audio_hmac/.test(fn));
-      process.exitCode = cnt.length === plan.length ? 0 : 1;
+      process.exitCode = cnt.length === planAudio.length ? 0 : 1;
       return;
     }
     await c.query('begin');
     await c.query("delete from public.course_audio_prefixes where slug like '%\\_pv'");
-    for (const p of plan) {
-      if (!p.files.length) throw new Error('no audio in preview content for ' + p.slug);
+    for (const p of planAudio) {
       for (const f of p.files) await c.query('insert into public.course_audio_prefixes(slug, prefix) values ($1,$2)', [p.pv, f]);
     }
     await c.query(FN_SQL);
