@@ -20,7 +20,8 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 const SB = 'https://nyqiwjwzbpnepamldqto.supabase.co';
 const ANON = 'sb_publishable_rnBBDPdiDI5vnc9IEaTP6g_1ZyxJjHI';
 const COURSES = ['course_dev_deep.html', 'course_mkt_deep.html', 'course_hr_deep.html', 'course_fde_internal_deep.html',
-  'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html'];
+  'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html',
+  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html'];
 const results = [];
 function ck(name, ok, info) {
   results.push({ name, ok: !!ok, info: info === undefined ? '' : String(info).slice(0, 400) });
@@ -62,7 +63,7 @@ async function rpc(name, body, bearer) {
     const ok = !!_lm && Number(_lm[2]) >= 274 && /aidax_cloud_jwt/.test(h) && /退出登录<\/button>/.test(h) && /aidax_m=; path=\//.test(h);
     if (!ok) { pagesOk = false; badPages.push(pg); }
   }
-  ck('A3 9 个课程页换成 course_auth.v274 且 lcLogout 清凭证/镜像、按钮写「退出登录」', pagesOk, badPages.join(','));
+  ck('A3 11 个课程页换成 course_auth.v274 且 lcLogout 清凭证/镜像、按钮写「退出登录」', pagesOk, badPages.join(','));
 
   const _lh = (await get(BASE + '/' + COURSES[0] + '?t=' + Date.now())).body || '';
   const _lfn = (/js\/(course_auth\.v\d+\.js)\?v=\d+/.exec(_lh) || [])[1] || 'course_auth.v274.js';
