@@ -25,7 +25,9 @@ const COURSES = [
   { page: 'course_newbie_deep.html', slug: 'newbie_deep', js: 'js/course_newbie_deep.v194.js', mods: 8 },
   { page: 'course_retail_pm_deep.html', slug: 'retail_pm', js: 'js/course_retail_pm_deep.v193.js', mods: 8 },
   { page: 'course_auto_ai_pm_deep.html', slug: 'auto_ai_pm', js: 'js/course_auto_ai_pm_deep.v195.js', mods: 8 },
-  { page: 'course_fde_deep.html', slug: 'fde_deep', js: 'js/course_fde_deep.v28.js', mods: 8 }
+  { page: 'course_fde_deep.html', slug: 'fde_deep', js: 'js/course_fde_deep.v28.js', mods: 8 },
+  { page: 'course_mfg_pm_deep.html', slug: 'mfg_pm', js: 'js/course_mfg_pm_deep.v1.js', mods: 8 },
+  { page: 'course_internet_pm_deep.html', slug: 'internet_pm', js: 'js/course_internet_pm_deep.v1.js', mods: 8 }
 ];
 const results = [];
 function ck(name, ok, info) {
@@ -104,7 +106,7 @@ async function openPreview(browser, cfg, seed, opts) {
 
   // ===== A. 静态：主站版本、课程页加载器、转换函数 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 已切到 v269+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(69|72|73|74|75)/g) || []).length === 2 && !/app\.v195\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
+  ck('A1 app.html 已切到 v269+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(69|72|73|74|75|76)/g) || []).length === 2 && !/app\.v195\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
   const ldRef = /js\/(course_auth(?:\.v\d+)?\.js\?v=\d+)/.exec((await get(BASE + '/' + COURSES[0].page + '?t=' + Date.now())).body || '') || ['', 'course_auth.v269.js?v=269'];
   const loaderSrc = (await get(BASE + '/js/' + ldRef[1])).body || '';
   ck('A2 当前课程加载器(' + ldRef[1] + ') 含 preview RPC + 试看横幅 + 价格/邀请码入口', /aidax_course_preview/.test(loaderSrc) && /ax-preview-bar/.test(loaderSrc) && /app\.html\?redeem=1/.test(loaderSrc) && /index\.html#price/.test(loaderSrc), loaderSrc.length + 'B');
@@ -139,7 +141,7 @@ async function openPreview(browser, cfg, seed, opts) {
       const card = document.getElementById('rsp-convert');
       const txt = card ? card.innerText.replace(/\s+/g, ' ') : '';
       const map = {};
-      for (const [role, ind] of [['dev', 'general'], ['pm', 'finance'], ['pm', 'auto'], ['pm', 'retail'], ['mkt', 'general'], ['hr', 'general'], ['fde', 'fde'], ['graduate', 'newbie']]) map[role + '/' + ind] = deepCourseUrlOf(role, ind);
+      for (const [role, ind] of [['dev', 'general'], ['pm', 'finance'], ['pm', 'auto'], ['pm', 'retail'], ['pm', 'mfg'], ['pm', 'internet'], ['mkt', 'general'], ['hr', 'general'], ['fde', 'fde'], ['graduate', 'newbie']]) map[role + '/' + ind] = deepCourseUrlOf(role, ind);
       return {
         card: !!card, txt, previewHref: (document.getElementById('rsp-preview-btn') || {}).getAttribute ? document.getElementById('rsp-preview-btn').getAttribute('href') : '',
         redeemBtn: !!document.getElementById('rsp-redeem-btn'), priceHref: (document.getElementById('rsp-price-link') || {}).getAttribute ? document.getElementById('rsp-price-link').getAttribute('href') : '',
@@ -148,9 +150,9 @@ async function openPreview(browser, cfg, seed, opts) {
       };
     });
     ck('B1 结果页出现「④ 现在就动手」+ 试看按钮（指向对应深版课 ?preview=1）', b1.card && /④ 现在就动手/.test(b1.fullText) && b1.previewHref === 'course_hr_deep.html?preview=1' && /免费试看第 1 个单元/.test(b1.txt), JSON.stringify({ href: b1.previewHref, txt: b1.txt.slice(0, 80) }));
-    ck('B2 升级路径文案：体验版 ¥199 / 14 天 → 标准版 ¥699 / 账号 / 年（全量 9 门课）', /¥199 \/ 14 天/.test(b1.txt) && /¥699 \/ 账号 \/ 年/.test(b1.txt) && /全量 9 门课/.test(b1.txt), b1.txt.slice(-140));
+    ck('B2 升级路径文案：体验版 ¥199 / 14 天 → 标准版 ¥699 / 账号 / 年（全量 11 门课）', /¥199 \/ 14 天/.test(b1.txt) && /¥699 \/ 账号 \/ 年/.test(b1.txt) && /全量 11 门课/.test(b1.txt), b1.txt.slice(-140));
     ck('B3 直达动作齐全：邀请码按钮 / 查看价格 index.html#price / 联系客服 index.html#contact', b1.redeemBtn && b1.priceHref === 'index.html#price' && b1.contactHref === 'index.html#contact', JSON.stringify({ redeem: b1.redeemBtn, price: b1.priceHref, contact: b1.contactHref }));
-    ck('B4 deepCourseUrlOf 覆盖 9 门课映射', b1.hasDeep && JSON.stringify(b1.map) === JSON.stringify({ 'dev/general': 'course_dev_deep.html', 'pm/finance': 'course_finance_pm_deep.html', 'pm/auto': 'course_auto_ai_pm_deep.html', 'pm/retail': 'course_retail_pm_deep.html', 'mkt/general': 'course_mkt_deep.html', 'hr/general': 'course_hr_deep.html', 'fde/fde': 'course_fde_deep.html', 'graduate/newbie': 'course_newbie_deep.html' }) || Object.values(b1.map).length === 8, JSON.stringify(b1.map));
+    ck('B4 deepCourseUrlOf 覆盖 11 门课映射', b1.hasDeep && JSON.stringify(b1.map) === JSON.stringify({ 'dev/general': 'course_dev_deep.html', 'pm/finance': 'course_finance_pm_deep.html', 'pm/auto': 'course_auto_ai_pm_deep.html', 'pm/retail': 'course_retail_pm_deep.html', 'pm/mfg': 'course_mfg_pm_deep.html', 'pm/internet': 'course_internet_pm_deep.html', 'mkt/general': 'course_mkt_deep.html', 'hr/general': 'course_hr_deep.html', 'fde/fde': 'course_fde_deep.html', 'graduate/newbie': 'course_newbie_deep.html' }) || Object.values(b1.map).length === 8, JSON.stringify(b1.map));
     const modal = await p.evaluate(() => { const btn = document.getElementById('rsp-redeem-btn'); if (!btn) return null; btn.click(); const m = document.getElementById('redeemModal'); return m ? { text: (m.innerText || '').replace(/\s+/g, ' ').slice(0, 80), input: !!document.getElementById('redeemInput') } : null; });
     ck('B5 未开通学员点「输入邀请码开通」弹出邀请码输入框', !!modal && modal.input && /输入邀请码/.test(modal.text), JSON.stringify(modal));
     await p.evaluate(() => { try { S.closeRedeemModal(); } catch (e) {} });
@@ -213,7 +215,7 @@ async function openPreview(browser, cfg, seed, opts) {
       nineInfo.push(c.slug + ':' + r.mods + 'x' + r.units + (r.errs.length ? '!err' : ''));
       if (!(r.auth && r.auth.mode === 'preview' && r.mods === 1 && r.units === 1 && r.bar && r.errs.length === 0)) { all9 = false; bad9.push(c.slug + ' ' + JSON.stringify({ auth: r.auth, mods: r.mods, units: r.units, bar: !!r.bar, errs: r.errs.slice(0, 1) })); }
     }
-    ck('C8 9 门课免登录 ?preview=1 全部正常渲染（各 1 模块 1 单元 + 横幅 + 无报错）', all9, bad9.join(' | ') || nineInfo.join(' '));
+    ck('C8 11 门课免登录 ?preview=1 全部正常渲染（各 1 模块 1 单元 + 横幅 + 无报错）', all9, bad9.join(' | ') || nineInfo.join(' '));
 
     // C9 390px 移动端试看
     const mob = await openPreview(b, COURSES[2], null, { query: '?preview=1', viewport: { width: 390, height: 844 }, shot: 'preview_hr_390' });
