@@ -70,6 +70,14 @@
 
 ---
 
-## 4. 线上验证结果（推送后填）
+## 4. 线上验证结果（2026-12-21 10:24 生效，约 50 秒）
 
-（待填）
+- **生效核对**：`aidax.cn/app.html` → `app.v201.js?v=276`（2 处）；`course_mfg_pm_deep.html` 200；`js/course_auth.v276.js` 200；页面 loader `course_auth.v276.js?v=276`。推送 34 文件全部 blob 校验 OK。
+- **内容红线**：`/js/course_mfg_pm_deep.v1.js`、`/js/course_internet_pm_deep.v1.js` 线上 **404**（v268 G1：当前 11 个课程 JS + 历史抽样全 404）；内容仅经 `aidax_course_content` RPC 下发（JWT + 权益）。
+- **线上回归**：
+  - `verify_v266_entry_scene` **23/23**（PM 5 行业可选 / 2 筹备中；制造、互联网入口跳转新课正确；无 JS 报错）
+  - `verify_v268_course_auth` **16/16**（11 页未登录/无权益拦截、授权加载、伪造 JWT 拒绝）
+  - `verify_v269_result_conversion` **24/24**（11 门课免登录 `?preview=1` 全部 1×1 渲染 + 横幅；`deepCourseUrlOf` 11 门映射；线上 D5 skip）
+  - `verify_v275_session_long` **15/15**、`verify_v274_login_persist` **14/14**
+- **线上走查（两门新课，临时授权夹具用完即删）**：mfg_pm **19/19**、internet_pm **19/19**（`review_v276_pm_walkthrough_online/walkthrough_report.json`）；演示真调模型、陪练硬门槛、结算页回看/再练确认、390px 无溢出、零 JS 报错全部通过。
+- 结论：**B5 完成**，线上课程 11 门（hr/mkt/dev/fde/fde_internal/newbie/finance_pm/auto_ai_pm/retail_pm/mfg_pm/internet_pm）。
