@@ -22,7 +22,9 @@ if (!DB_URL) { console.error('缺少 AIDAX_DB_URL'); process.exit(1); }
 const PAGES = [
   'course_dev_deep.html', 'course_mkt_deep.html', 'course_hr_deep.html', 'course_fde_internal_deep.html',
   'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html',
-  'course_auto_ai_pm_deep.html', 'course_fde_deep.html'
+  'course_auto_ai_pm_deep.html', 'course_fde_deep.html',
+  // v276（B5）：制造×PM / 互联网×PM 两门深版课
+  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html'
 ];
 // v268：从课程页的 course_auth 加载器标签自动发现当前版本（后续课程升级只需重跑本脚本）
 function discoverCourses() {
