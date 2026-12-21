@@ -32,7 +32,9 @@ const COURSES = {
   retail_pm: { label: '零售 AI 产品经理', page: 'course_retail_pm_deep.html', js: 'course_retail_pm_deep.v193.js', expectUnits: 64 },
   auto_ai_pm: { label: '汽车 AI 产品经理', page: 'course_auto_ai_pm_deep.html', js: 'course_auto_ai_pm_deep.v195.js', expectUnits: 64 },
   fde_deep: { label: 'FDE 前线部署', page: 'course_fde_deep.html', js: 'course_fde_deep.v28.js', expectUnits: 65 },
-  dev_deep: { label: 'AI Coding（研发）', page: 'course_dev_deep.html', js: 'course_dev_deep.v9.js', expectUnits: 65 }
+  dev_deep: { label: 'AI Coding（研发）', page: 'course_dev_deep.html', js: 'course_dev_deep.v9.js', expectUnits: 65 },
+  mfg_pm: { label: '智能制造 AI 产品经理', page: 'course_mfg_pm_deep.html', js: 'course_mfg_pm_deep.v1.js', expectUnits: 64 },
+  internet_pm: { label: '互联网 AI 产品经理', page: 'course_internet_pm_deep.html', js: 'course_internet_pm_deep.v1.js', expectUnits: 64 }
 };
 const selected = arg('courses', Object.keys(COURSES).join(',')).split(',').map(s => s.trim()).filter(s => COURSES[s]);
 if (!selected.length) { console.error('没有匹配课程，可用：' + Object.keys(COURSES).join(',')); process.exit(2); }
