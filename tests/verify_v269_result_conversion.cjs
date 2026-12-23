@@ -106,7 +106,7 @@ async function openPreview(browser, cfg, seed, opts) {
 
   // ===== A. 静态：主站版本、课程页加载器、转换函数 =====
   const appHtml = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  ck('A1 app.html 已切到 v269+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(69|72|73|74|75|76)/g) || []).length === 2 && !/app\.v195\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
+  ck('A1 app.html 已切到 v269+ 主站脚本（主 + 兜底 2 处）', (appHtml.match(/\.\/js\/app\.v(?:19|20)\d\.js\?v=2(69|72|73|74|75|76|77)/g) || []).length === 2 && !/app\.v195\.js/.test(appHtml), (appHtml.match(/app\.v(?:19|20)\d\.js\?v=\d+/g) || []).join(','));
   const ldRef = /js\/(course_auth(?:\.v\d+)?\.js\?v=\d+)/.exec((await get(BASE + '/' + COURSES[0].page + '?t=' + Date.now())).body || '') || ['', 'course_auth.v269.js?v=269'];
   const loaderSrc = (await get(BASE + '/js/' + ldRef[1])).body || '';
   ck('A2 当前课程加载器(' + ldRef[1] + ') 含 preview RPC + 试看横幅 + 价格/邀请码入口', /aidax_course_preview/.test(loaderSrc) && /ax-preview-bar/.test(loaderSrc) && /app\.html\?redeem=1/.test(loaderSrc) && /index\.html#price/.test(loaderSrc), loaderSrc.length + 'B');
