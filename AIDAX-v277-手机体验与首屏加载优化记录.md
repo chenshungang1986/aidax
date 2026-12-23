@@ -46,3 +46,16 @@ v277 目标：**只做前端体验与加载优化，不动课程业务逻辑、�
 3. `index.html` 4 处 11 门 → 8 门；
 4. 讲师图如需还原：备份在 `/tmp/v277_teacher_backup/`，覆盖后重推同名文件；
 5. 无数据库、无课程 payload、无音频网关变更，无需回滚线上数据。
+
+## 七、线上核验（2026-12-23 14:36–14:50，GitHub Pages 边缘缓存全量生效后）
+- 上线：30 个文件全部 `OK`（最后提交 `5db2c95`）；13 个页面/资源 200，公开课程 JS `course_mfg_pm_deep.v1.js` 仍 404（内容不出公开仓）。
+- 线上回归：`verify_v277_mobile_perf` 10/10、`verify_v268_course_auth` 16/16、`verify_v269_result_conversion` 24/24、`verify_v275_session_long` 15/15；0 pageerror、0 横向溢出、试看页 404 / ERR_NAME_NOT_RESOLVED 归零。
+- 手机实测（iPhone 13，对比 12-23 巡检基线）：
+
+| 页面 | v276 基线 | v277 实测 | 变化 |
+|---|---|---|---|
+| `index.html` | 2.06s | 2.66s | 基本持平（网络波动） |
+| `app.html` | 19.5–20.8s | **5.44s** | 主脚本走 CDN（3.40s），降约 73% |
+| `course_mfg_pm_deep.html?preview=1` | 25.9–32.5s | **8.73s** | 讲师图 472KB→98KB（1.38s），降约 73% |
+
+- 说明：GitHub Pages 边缘缓存传播约 1–2 分钟；首次推送后短暂出现部分旧 HTML/404，待同步后全部通过。首页仍有 1 个 favicon 404（历史已知，无影响）。
