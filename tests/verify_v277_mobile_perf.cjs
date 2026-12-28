@@ -63,11 +63,12 @@ function get(url) {
   let pagesOk = true; const bad = [];
   for (const pg of COURSES) {
     const h = (await get(BASE + '/' + pg + '?t=' + Date.now())).body || '';
-    if (!/course_auth\.v277\.js\?v=277/.test(h)) { pagesOk = false; bad.push(pg); }
+    if (!/course_auth\.v27[78]\.js\?v=27[78]/.test(h)) { pagesOk = false; bad.push(pg); }
   }
-  ck('A4 11 个课程页切 course_auth.v277.js?v=277', pagesOk, bad.join(','));
+  ck('A4 11 个课程页切 course_auth.v277/v278', pagesOk, bad.join(','));
 
-  const ld = (await get(BASE + '/js/course_auth.v277.js?t=' + Date.now())).body || '';
+  const ldPath = fs.existsSync(path.join(ROOT, 'js/course_auth.v278.js')) ? 'js/course_auth.v278.js' : 'js/course_auth.v277.js';
+  const ld = (await get(BASE + '/' + ldPath + '?t=' + Date.now())).body || '';
   ck('A5 加载器含无效 ping 短路 + 手机热区 CSS + 试看条短文案',
     /__AX_PING_STUB/.test(ld) && /ax-v277-mobile/.test(ld) && /ax-pb-short/.test(ld)
     && /全量 11 门课/.test(ld) && /aidax_renew_token/.test(ld) && /cookieMirror/.test(ld), ld.length + 'B');
