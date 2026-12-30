@@ -24,7 +24,9 @@ const PAGES = [
   'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html',
   'course_auto_ai_pm_deep.html', 'course_fde_deep.html',
   // v276（B5）：制造×PM / 互联网×PM 两门深版课
-  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html'
+  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html',
+  // v279（第 12 门课）：能源基建与公共 × PM
+  'course_mega_pm_deep.html'
 ];
 // v268：从课程页的 course_auth 加载器标签自动发现当前版本（后续课程升级只需重跑本脚本）
 function discoverCourses() {
