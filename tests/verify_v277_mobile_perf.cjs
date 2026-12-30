@@ -28,7 +28,7 @@ if (!exe && fs.existsSync(CACHE)) {
 }
 const COURSES = ['course_auto_ai_pm_deep.html', 'course_dev_deep.html', 'course_fde_deep.html',
   'course_fde_internal_deep.html', 'course_finance_pm_deep.html', 'course_hr_deep.html',
-  'course_internet_pm_deep.html', 'course_mfg_pm_deep.html', 'course_mkt_deep.html',
+  'course_internet_pm_deep.html', 'course_mfg_pm_deep.html', 'course_mega_pm_deep.html', 'course_mkt_deep.html',
   'course_newbie_deep.html', 'course_retail_pm_deep.html'];
 const results = [];
 function ck(name, ok, info) {
@@ -48,24 +48,24 @@ function get(url) {
 (async () => {
   // ===== A. 静态 =====
   const idx = (await get(BASE + '/index.html?t=' + Date.now())).body || '';
-  ck('A1 首页课程数文案 8→11（4 处）且 8 维保留',
-    !/8 门/.test(idx) && (idx.match(/11 门/g) || []).length >= 4 && /8 维/.test(idx),
-    '11 门=' + (idx.match(/11 门/g) || []).length + ' 8 门=' + (idx.match(/8 门/g) || []).length);
+  ck('A1 首页课程数文案 8→12（4 处）且 8 维保留',
+    !/8 门/.test(idx) && (idx.match(/12 门/g) || []).length >= 4 && /8 维/.test(idx),
+    '12 门=' + (idx.match(/12 门/g) || []).length + ' 8 门=' + (idx.match(/8 门/g) || []).length);
   ck('A2 首页手机端客服球规则', /v277-mobile/.test(idx) && /\.cs-btn\{width:44px;height:44px\}/.test(idx));
 
   const app = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
   ck('A3 app.html CDN 优先 + 同域兜底 2 处 + v277-mobile',
-    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v201\.js\?v=277/.test(app)
-    && (app.match(/\.\/js\/app\.v201\.js\?v=277/g) || []).length === 2
+    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v202\.js\?v=279/.test(app)
+    && (app.match(/\.\/js\/app\.v202\.js\?v=279/g) || []).length === 2
     && /id="v277-mobile"/.test(app) && /\.login-pwd-eye/.test(app),
-    '同域兜底=' + (app.match(/\.\/js\/app\.v201\.js\?v=277/g) || []).length);
+    '同域兜底=' + (app.match(/\.\/js\/app\.v202\.js\?v=279/g) || []).length);
 
   let pagesOk = true; const bad = [];
   for (const pg of COURSES) {
     const h = (await get(BASE + '/' + pg + '?t=' + Date.now())).body || '';
     if (!/course_auth\.v27[78]\.js\?v=27[78]/.test(h)) { pagesOk = false; bad.push(pg); }
   }
-  ck('A4 11 个课程页切 course_auth.v277/v278', pagesOk, bad.join(','));
+  ck('A4 12 个课程页切 course_auth.v277/v278', pagesOk, bad.join(','));
 
   const ldPath = fs.existsSync(path.join(ROOT, 'js/course_auth.v278.js')) ? 'js/course_auth.v278.js' : 'js/course_auth.v277.js';
   const ld = (await get(BASE + '/' + ldPath + '?t=' + Date.now())).body || '';
@@ -103,8 +103,8 @@ function get(url) {
         csW: r ? Math.round(r.width) : 0, csH: r ? Math.round(r.height) : 0,
         txt: (document.body.innerText || '').slice(0, 700) };
     });
-    ck('B1 首页手机：11 门文案 + 客服球 44px + 0 溢出/报错',
-      /11 门岗位实战课/.test(m.txt) && !/8 门岗位实战课/.test(m.txt)
+    ck('B1 首页手机：12 门文案 + 客服球 44px + 0 溢出/报错',
+      /12 门岗位实战课/.test(m.txt) && !/8 门岗位实战课/.test(m.txt)
       && m.csW <= 48 && m.csH <= 48 && m.ov === 0 && w.errs.length === 0,
       JSON.stringify({ csW: m.csW, csH: m.csH, ov: m.ov, errs: w.errs, cerrs: badNet(w.cerrs) }));
     await p.close();
