@@ -48,7 +48,7 @@ function mirrorCookie(s, url) {
     const h = (await get(BASE + '/' + pg + '?t=' + Date.now())).body || '';
     if (!/course_auth\.v278\.js\?v=278/.test(h)) { pagesOk = false; bad.push(pg); }
   }
-  ck('A2 11 个课程页切 course_auth.v278.js?v=278', pagesOk && COURSES.length === 11, bad.join(','));
+  ck('A2 12 个课程页切 course_auth.v278.js?v=278', pagesOk && COURSES.length === 12, bad.join(','));
 
   if (!IS_LOCAL) {
     console.log('\n线上仅执行静态检查（动态场景需本地 8777 夹具）');
