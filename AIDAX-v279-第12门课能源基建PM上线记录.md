@@ -48,5 +48,8 @@
 - 首页价格主体声明（v278 待办）仍待拍板。
 
 ---
-## 七、线上核验（推送后补）
-待填。
+## 七、线上核验（2026-12-30 已执行）
+- 推送 21 个文件全部成功（最终提交 `0de52e1`）；`app.v202.js`/`app.html`/`index.html`/`course_mega_pm_deep.html`/`course_auth.v278.js` 均 200，课程 JS `course_mega_pm_deep.v1.js` 公开仓仍 **404**。
+- GitHub Pages 边缘缓存约 2–3 分钟传播：首轮带 `?t=` 请求命中旧缓存，刷新后全部为新版本。
+- 线上回归：v279 专项 **9/9**、v268 16/16、v269 24/24、v275 15/15、v277 10/10、v278 静态 2/2；手机试看 1 模块 1 单元、0 溢出 / 0 报错。
+- 线上 RPC `aidax_course_preview('mega_pm')`：`ok=true, preview=true, mods=1, units=1, bytes=227334`。
