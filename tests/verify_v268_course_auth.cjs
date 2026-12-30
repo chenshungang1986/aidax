@@ -25,7 +25,8 @@ const COURSES = [
   { page: 'course_auto_ai_pm_deep.html', slug: 'auto_ai_pm', js: 'course_auto_ai_pm_deep.v195.js', units: 64 },
   { page: 'course_fde_deep.html', slug: 'fde_deep', js: 'course_fde_deep.v28.js', units: 65 },
   { page: 'course_mfg_pm_deep.html', slug: 'mfg_pm', js: 'course_mfg_pm_deep.v1.js', units: 64 },
-  { page: 'course_internet_pm_deep.html', slug: 'internet_pm', js: 'course_internet_pm_deep.v1.js', units: 64 }
+  { page: 'course_internet_pm_deep.html', slug: 'internet_pm', js: 'course_internet_pm_deep.v1.js', units: 64 },
+  { page: 'course_mega_pm_deep.html', slug: 'mega_pm', js: 'course_mega_pm_deep.v1.js', units: 64 }
 ];
 const results = [];
 function ck(name, ok, info) {
@@ -107,7 +108,7 @@ async function openPage(browser, cfg, seed, shot) {
     const noGate = !html.includes('course_gate.js');
     if (!hasLoader || !noDirect || !noGate) { aOk = false; aBad.push(c.page + ':' + [hasLoader, noDirect, noGate].join('/')); }
   }
-  ck('A1 11 页均改为 course_auth 加载器（无直接课程脚本、无旧前端门控）', aOk, aBad.join(' | '));
+  ck('A1 12 页均改为 course_auth 加载器（无直接课程脚本、无旧前端门控）', aOk, aBad.join(' | '));
   ck('A2 加载器包含服务端鉴权 RPC 调用', /aidax_course_content/.test(loaderSrc) && /aidax_cloud_jwt/.test(loaderSrc), loaderSrc.length + 'B');
 
   const b = await chromium.launch({ headless: true, executablePath: CHROME });
@@ -121,7 +122,7 @@ async function openPage(browser, cfg, seed, shot) {
         bOk = false; bBad.push(c.slug + ' ' + JSON.stringify({ auth: r.auth, gate: r.gate, course: r.course }).slice(0, 90));
       }
     }
-    ck('B1 未登录直接打开 11 门课全部被拦（不下发任何课程内容）', bOk, bBad.join(' | '));
+    ck('B1 未登录直接打开 12 门课全部被拦（不下发任何课程内容）', bOk, bBad.join(' | '));
 
     // C. 已登录 + 有效 JWT 但无邀请码（并伪造本地 aidax_redeem 缓存）→ 服务端仍拒绝
     const noEnt = await mintGuestNoEntitlement();
@@ -133,7 +134,7 @@ async function openPage(browser, cfg, seed, shot) {
         cOk = false; cBad.push(c.slug + ' ' + JSON.stringify({ auth: r.auth, gate: r.gate, course: r.course }).slice(0, 90));
       }
     }
-    ck('C1 无邀请码账号伪造本地缓存仍被服务端拒绝（11 页均不加载内容）', cOk, cBad.join(' | '));
+    ck('C1 无邀请码账号伪造本地缓存仍被服务端拒绝（12 页均不加载内容）', cOk, cBad.join(' | '));
 
     // D. 有效邀请码（临时激活，用完删除）→ 服务端下发内容并正常渲染
     fix = await provision();
