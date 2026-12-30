@@ -47,7 +47,7 @@ const initScript = () => {
         }
       };
     });
-    ck('A1 页面引用 app.v194.js?v=266', /app\.v(?:19|20)[0-9]\.js\?v=2(66|68|69|72|73|74|75|76|77)/.test(a.src), a.src);
+    ck('A1 页面引用 app.v194.js?v=266', /app\.v(?:19|20)[0-9]\.js\?v=2(66|68|69|72|73|74|75|76|77|79)/.test(a.src), a.src);
     ck('A2 general 为隐藏中性行业「不限行业」', a.hasGeneral && a.visible === -1 && a.label === '不限行业', JSON.stringify({ hasGeneral: a.hasGeneral, visible: a.visible, label: a.label }));
     ck('A3 分流与深版判定函数齐备', a.flags.entryCourseOf && a.flags.defaultIndustryForRole && a.flags.isDeepCourse, JSON.stringify(a.flags));
 
@@ -104,12 +104,12 @@ const initScript = () => {
       return { flow: S._flow, total: chips.length, enabled, disabled, hasPos, disabledBtn: !!(btn && btn.disabled), text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 400) };
     });
     ck('D1 pm 进入 pickScene 且只渲染行业选择', pmScene.flow === 'pickScene' && pmScene.hasPos === 0 && pmScene.total === 7, JSON.stringify({ flow: pmScene.flow, hasPos: pmScene.hasPos, total: pmScene.total }));
-    ck('D2 金融 / 汽车 / 零售 / 制造 / 互联网可选，其余 2 个置灰筹备中', JSON.stringify(pmScene.enabled) === JSON.stringify(['finance', 'auto', 'mfg', 'internet', 'retail']) && pmScene.disabled.length === 2, JSON.stringify({ enabled: pmScene.enabled, disabled: pmScene.disabled }));
+    ck('D2 金融 / 汽车 / 零售 / 制造 / 互联网 / 能源基建与公共可选，其余 1 个置灰筹备中', JSON.stringify(pmScene.enabled) === JSON.stringify(['finance', 'auto', 'mfg', 'internet', 'retail', 'mega']) && pmScene.disabled.length === 1, JSON.stringify({ enabled: pmScene.enabled, disabled: pmScene.disabled }));
     ck('D3 未选行业时进入按钮禁用', pmScene.disabledBtn === true, String(pmScene.disabledBtn));
 
     const pmReject = await p.evaluate(() => {
       const t = []; const ost = window.showToast; window.showToast = m => { t.push(m); };
-      const off = document.querySelector('[data-action="entryInd"].off[data-id="mega"]');
+      const off = document.querySelector('[data-action="entryInd"].off[data-id="healthcare"]');
       if (off) off.click();
       window.showToast = ost;
       return { toasts: t, ind: S._entryIndustry, flow: S._flow };
@@ -133,7 +133,7 @@ const initScript = () => {
       const ow = window.open; const opened = []; window.open = u => { opened.push(u); return null; };
       const orig = S.canOpenCourse; S.canOpenCourse = () => true;
       const out = {};
-      for (const ind of ['mfg', 'internet']) {
+      for (const ind of ['mfg', 'internet', 'mega']) {
         opened.length = 0;
         S._entryCourse = 'pm'; S._entryPosition = 'pm'; S._entryIndustry = null;
         S._flow = 'pickScene'; render();
@@ -145,7 +145,7 @@ const initScript = () => {
       S.canOpenCourse = orig; window.open = ow;
       return out;
     });
-    ck('D5b 选制造/互联网后分别进入两门新深版课', (pmDeep.mfg.opened[0] || '').indexOf('course_mfg_pm_deep.html') === 0 && (pmDeep.internet.opened[0] || '').indexOf('course_internet_pm_deep.html') === 0, JSON.stringify(pmDeep));
+    ck('D5b 选制造/互联网/能源基建与公共后分别进入三门深版课', (pmDeep.mfg.opened[0] || '').indexOf('course_mfg_pm_deep.html') === 0 && (pmDeep.internet.opened[0] || '').indexOf('course_internet_pm_deep.html') === 0 && (pmDeep.mega.opened[0] || '').indexOf('course_mega_pm_deep.html') === 0, JSON.stringify(pmDeep));
 
     const pmNoInd = await p.evaluate(() => {
       const ow = window.open; const opened = []; window.open = u => { opened.push(u); return null; };
