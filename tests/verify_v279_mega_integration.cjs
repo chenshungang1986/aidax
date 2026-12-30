@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* v279 第 12 门课 mega_pm（能源基建与公共 × AI 产品经理）集成上线专项回归
-   覆盖：主站 app.v202.js?v=279 与首页 12 门文案、12 页 v278 加载器、mega 8 卡片与课程 JS 标题一致、
+   覆盖：主站 app.v203.js?v=280 与首页 12 门文案、12 页 v278 加载器、mega 8 卡片与课程 JS 标题一致、
         入口行业可选/深链/试看映射、手机试看渲染无报错。
    运行：AIDAX_BASE=http://127.0.0.1:8777 node tests/verify_v279_mega_integration.cjs
          AIDAX_BASE=https://aidax.cn       node tests/verify_v279_mega_integration.cjs
@@ -30,16 +30,16 @@ function get(url) {
   console.log('=== v279 第 12 门课集成回归 @', BASE, '===');
   const idx = (await get(BASE + '/index.html?t=' + Date.now())).body || '';
   const app = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
-  const main = (await get(BASE + '/js/app.v202.js?t=' + Date.now())).body || '';
+  const main = (await get(BASE + '/js/app.v203.js?t=' + Date.now())).body || '';
   const courseJs = fs.existsSync(path.join(ROOT, 'js/course_mega_pm_deep.v1.js'))
     ? fs.readFileSync(path.join(ROOT, 'js/course_mega_pm_deep.v1.js'), 'utf8') : '';
 
   ck('A1 首页 12 门文案（4 处）且 8 维保留',
     !/8 门/.test(idx) && (idx.match(/12 门/g) || []).length >= 4 && /8 维/.test(idx),
     '12 门=' + (idx.match(/12 门/g) || []).length);
-  ck('A2 app.html 主脚本 app.v202.js?v=279（CDN + 同域兜底 2 处）',
-    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v202\.js\?v=279/.test(app)
-    && (app.match(/\.\/js\/app\.v202\.js\?v=279/g) || []).length === 2
+  ck('A2 app.html 主脚本 app.v203.js?v=280（CDN + 同域兜底 2 处）',
+    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v203\.js\?v=280/.test(app)
+    && (app.match(/\.\/js\/app\.v203\.js\?v=280/g) || []).length === 2
     && !/app\.v201\.js/.test(app));
 
   const modules = [...courseJs.matchAll(/"id":"(M\d)","title":"([^"]+)"/g)].map(m => ({ id: m[1], title: m[2] }));
