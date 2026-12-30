@@ -23,7 +23,7 @@ const SB = 'https://nyqiwjwzbpnepamldqto.supabase.co';
 const ANON = 'sb_publishable_rnBBDPdiDI5vnc9IEaTP6g_1ZyxJjHI';
 const COURSES = ['course_dev_deep.html', 'course_mkt_deep.html', 'course_hr_deep.html', 'course_fde_internal_deep.html',
   'course_finance_pm_deep.html', 'course_newbie_deep.html', 'course_retail_pm_deep.html', 'course_auto_ai_pm_deep.html', 'course_fde_deep.html',
-  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html'];
+  'course_mfg_pm_deep.html', 'course_internet_pm_deep.html', 'course_mega_pm_deep.html'];
 const results = [];
 function ck(name, ok, info) {
   results.push({ name, ok: !!ok, info: info === undefined ? '' : String(info).slice(0, 400) });
