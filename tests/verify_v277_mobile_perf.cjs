@@ -55,10 +55,10 @@ function get(url) {
 
   const app = (await get(BASE + '/app.html?t=' + Date.now())).body || '';
   ck('A3 app.html CDN 优先 + 同域兜底 2 处 + v277-mobile',
-    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v202\.js\?v=279/.test(app)
-    && (app.match(/\.\/js\/app\.v202\.js\?v=279/g) || []).length === 2
+    /cdn\.jsdelivr\.net\/gh\/chenshungang1986\/aidax@main\/js\/app\.v203\.js\?v=280/.test(app)
+    && (app.match(/\.\/js\/app\.v203\.js\?v=280/g) || []).length === 2
     && /id="v277-mobile"/.test(app) && /\.login-pwd-eye/.test(app),
-    '同域兜底=' + (app.match(/\.\/js\/app\.v202\.js\?v=279/g) || []).length);
+    '同域兜底=' + (app.match(/\.\/js\/app\.v203\.js\?v=280/g) || []).length);
 
   let pagesOk = true; const bad = [];
   for (const pg of COURSES) {
